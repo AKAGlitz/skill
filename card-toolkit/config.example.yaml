@@ -1,0 +1,16 @@
+# 把本文件复制成 config.yaml 放在当前目录或 scripts/ 同目录即可生效。
+# 也可以完全不建这个文件：用 --key 参数或 export STA1N_API_KEY=... 一样能跑。
+
+# STA1N 生图密钥（必填，只有这一项是必须的）
+sta1n_api_key: sk-在这里填你的密钥
+
+# imgbb 图床密钥（可选，只有 --upload 时才需要）
+# 去 https://api.imgbb.com/ 登录后点 Get API key 生成
+imgbb_api_key:
+
+# 可选：覆盖接口地址（默认 https://cdn.sta1n.cn/v1/chat/completions）
+# sta1n_base: https://cdn.sta1n.cn/v1/chat/completions
+
+# 可选：默认尺寸 / 模型（命令行参数优先级更高）
+# default_size: 竖图
+# default_model: "4.5"

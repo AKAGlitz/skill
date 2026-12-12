@@ -1,0 +1,220 @@
+<!-- ===================================================================
+     RP-Hub 变量UI 基础模板（合格版 v1.0）· 结构骨架
+     -------------------------------------------------------------------
+     ★配合 01-base-template.css 使用：把那份 CSS 放进 <style>，
+       本骨架放进 htmlTemplate 的 body 部分。
+     ★三处数据绑定替换示意（变量UI 用 {{变量名}}）：
+         <span class="bond-nm">{{rel_1_name}}</span>
+         <span class="prog-v">{{physio_stamina}}<small>/ 100</small></span>
+         <div class="prog-track"><i class="prog-fill" style="width:{{physio_stamina}}%"></i></div>
+     ★数组变量用 {{#each}} 展开（见 references/02-template-guide.md 第 4 节）。
+     =================================================================== -->
+<div class="term">
+
+  <!-- ── 头带：卡名 + 状态点缀（★不要在这里放单字大标题） ── -->
+  <div class="hdr">
+    <span class="t">{{卡名英文或符文}}</span>
+    <span class="w">{{时段}} · {{天气}}</span>
+  </div>
+
+  <!-- ── 定位条：当前地点 ── -->
+  <div class="loc"><i>◆</i><span>{{地点}}</span></div>
+
+  <!-- ── 页签：★图案+文字+计数 三行结构（禁单字页签） ── -->
+  <div class="tabs">
+    <div class="tab on" data-p="p1"><span class="ic">◈</span><span class="n">主体</span><span class="c">3 段</span></div>
+    <div class="tab" data-p="p2"><span class="ic">❖</span><span class="n">羁绊</span><span class="c">7 位</span></div>
+    <div class="tab" data-p="p3"><span class="ic">◇</span><span class="n">世界</span><span class="c">3 段</span></div>
+    <div class="tab" data-p="p4"><span class="ic">➤</span><span class="n">行动</span><span class="c">3 项</span></div>
+  </div>
+
+  <!-- ═══ 页1 · 主角域 ═══ -->
+  <div class="pane on" id="p1">
+
+    <!-- 形状A：标签数值行（用于"两个值对照"） -->
+    <div class="sec">
+      <div class="sec-hd"><b>身份</b><em>开局表单锁定</em></div>
+      <div class="sec-bd">
+        <div class="dl"><span class="k">{{字段名}}</span><span class="v">{{字段值}}</span></div>
+        <div class="dl"><span class="k">{{字段名}}</span><span class="v">{{字段值}}</span></div>
+      </div>
+    </div>
+
+    <!-- 形状B：进度条元件（用于"连续量"；★数字必须有，图形只做感觉） -->
+    <div class="sec">
+      <div class="sec-hd"><b>生理状态</b><em>每轮结算</em></div>
+      <div class="sec-bd">
+        <div class="physio">
+          <div class="prog">
+            <div class="prog-top"><span class="prog-k">体能</span><span class="prog-v">{{体能}}<small>/ 100</small></span></div>
+            <div class="prog-track"><i class="prog-fill" style="width:{{体能}}%"></i></div>
+          </div>
+          <div class="prog acc">
+            <div class="prog-top"><span class="prog-k">魔力</span><span class="prog-v">{{魔力}}<small>/ 100</small></span></div>
+            <div class="prog-track"><i class="prog-fill" style="width:{{魔力}}%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 形状C：卡片块（用于"一组小项清单"） -->
+    <div class="sec">
+      <div class="sec-hd"><b>当前使命</b><em>来源说明</em></div>
+      <div class="sec-bd">
+        <div class="mission">
+          <div>
+            <span class="m-tt">{{任务标题}}</span>
+            <span class="m-ds">{{任务说明}}</span>
+          </div>
+          <div class="prog alt">
+            <div class="prog-top"><span class="prog-k">进度</span><span class="prog-v">{{进度}}<small>/ 100</small></span></div>
+            <div class="prog-track"><i class="prog-fill" style="width:{{进度}}%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 页2 · 他人域（★元件化：头像块+胶囊+进度条+卡片） ═══ -->
+  <div class="pane" id="p2">
+    <div class="sec">
+      <div class="sec-hd"><b>羁绊谱</b><em>点一条展开详情</em></div>
+      <div class="sec-bd">
+        <div class="bonds">
+          <!-- ★一条羁绊：用 {{#each rels}} 循环；a1~a7 / r1~r7 是分类色槽 -->
+          <div class="bond">
+            <div class="bond-head">
+              <span class="ava a1">{{姓名首字}}</span>
+              <span class="bond-id">
+                <span class="bond-nm">{{姓名}}</span>
+                <span class="bond-rl">{{身份副标}}</span>
+              </span>
+              <span class="rank r1">{{关系档位}}</span>
+              <span class="bond-cv">▾</span>
+            </div>
+            <div class="prog">
+              <div class="prog-top">
+                <span class="prog-k">好感</span>
+                <span class="prog-v">{{好感}}<small>/ 100</small></span>
+              </div>
+              <div class="prog-track"><i class="prog-fill" style="width:{{好感}}%"></i></div>
+            </div>
+            <div class="bond-det">
+              <p class="txt">{{进阶条件}}</p>
+              <div class="tags"><span>{{标签}}</span><span>{{标签}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 形状D：警示卡片（用于"需要玩家注意的异常"） -->
+    <div class="sec">
+      <div class="sec-hd"><b>沉积提示</b><em>账本比数值重要</em></div>
+      <div class="sec-bd">
+        <div class="dl"><span class="k">本轮跨档</span><span class="v">{{值}}</span></div>
+        <div class="alert-card">
+          <span class="a-ic">⚠</span>
+          <span>
+            <span class="a-tt">{{异常标题}}</span>
+            <span class="a-ds">{{异常说明}}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 页3 · 世界域 ═══ -->
+  <div class="pane" id="p3">
+    <div class="sec">
+      <div class="sec-hd"><b>全境状态</b><em>日常波动小</em></div>
+      <div class="sec-bd">
+        <div class="realm">
+          <div class="prog">
+            <div class="prog-top"><span class="prog-k">{{指标名}}</span><span class="prog-v">{{值}}<small>/ 100</small></span></div>
+            <div class="prog-track"><i class="prog-fill" style="width:{{值}}%"></i></div>
+          </div>
+          <div class="dl"><span class="k">{{字段名}}</span><span class="v">{{字段值}}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 形状E：列表卡片（用于"一组并列的小新闻/传闻"） -->
+    <div class="sec">
+      <div class="sec-hd"><b>热议传闻</b><em>三条互不重复</em></div>
+      <div class="sec-bd">
+        <div class="news">
+          <div class="li"><em>✦</em><span>{{传闻正文}}</span></div>
+          <div class="li"><em>✦</em><span>{{传闻正文}}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 形状F：时间轴（用于"沿时间推进"的信息） -->
+    <div class="sec">
+      <div class="sec-hd"><b>场景印记</b><em>时间锚定</em></div>
+      <div class="sec-bd">
+        <div class="tl">
+          <div class="tl-item">
+            <span class="tl-rail"><i class="tl-dot"></i><i class="tl-line"></i></span>
+            <span class="tl-body"><span class="tl-tt">{{当前时节}}</span><span class="tl-ds">当前时节</span></span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-rail"><i class="tl-dot"></i><i class="tl-line"></i></span>
+            <span class="tl-body"><span class="tl-tt">{{剧季锚点}}</span><span class="tl-ds">剧情进度</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 页4 · 行动域（★按钮卡；primary 给"首选方向"） ═══ -->
+  <div class="pane" id="p4">
+    <div class="sec">
+      <div class="sec-hd"><b>出蹄方向</b><em>点击即发送</em></div>
+      <div class="sec-bd">
+        <div class="acts">
+          <button class="act-item primary" data-rp-send="{{行动文本1}}"><span class="no">1</span><span class="bd"><span class="tt">{{行动标题}}</span><span class="ds">{{行动说明}}</span></span></button>
+          <button class="act-item" data-rp-send="{{行动文本2}}"><span class="no">2</span><span class="bd"><span class="tt">{{行动标题}}</span><span class="ds">{{行动说明}}</span></span></button>
+          <button class="act-item" data-rp-send="{{行动文本3}}"><span class="no">3</span><span class="bd"><span class="tt">{{行动标题}}</span><span class="ds">{{行动说明}}</span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><b>其他方向</b><em>自定义行动</em></div>
+      <div class="sec-bd">
+        <div class="acts">
+          <button class="act-item" data-rp-send="{{行动文本4}}"><span class="no">+</span><span class="bd"><span class="tt">自己输入一个行动</span><span class="ds">不受上面三项限制</span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* 页签切换（★必带：变量更新会重建整个 iframe，事件重新绑定不会累积，但仍是好习惯） */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.pane').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.getAttribute('data-p')).classList.add('on');
+  });
+});
+/* 羁绊展开 */
+document.querySelectorAll('.bond').forEach(function(b){
+  b.addEventListener('click',function(){ b.classList.toggle('open'); });
+});
+/* ★点击行动直接发送（Native Dispatch，见 rp-ui/references/21-ui-template-pipeline.md）
+   —— 若用传统 triggerSlash 会推入暂存框需二次点击，故推荐 data-rp-send 方案。
+   这里只给绑定框架，完整 sendDirectMessage 实现请从 rp-ui 那份文档复制。 */
+document.addEventListener('click',function(ev){
+  var btn = ev.target && ev.target.closest ? ev.target.closest('[data-rp-send]') : null;
+  if(!btn) return;
+  ev.preventDefault();
+  var text = btn.getAttribute('data-rp-send');
+  if(window.sendDirectMessage){ window.sendDirectMessage(text); }
+  else if(window.triggerSlash){ window.triggerSlash('/send ' + text); }
+});
+</script>

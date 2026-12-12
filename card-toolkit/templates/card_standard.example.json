@@ -1,0 +1,70 @@
+{
+  "card_name": "示例角色卡",
+  "preset": "standard",
+  "version": "1.0",
+  "budgets": {
+    "single_turn_hard_reject_chars": 110000,
+    "single_turn_warn_chars": 30000,
+    "constant_max_chars": null,
+    "effective_content_min_ratio": 0.80,
+    "total_effective_min_chars": 0,
+    "total_raw_target_chars": null,
+    "total_raw_tolerance_ratio": 0.05
+  },
+  "targets": {
+    "L0协议": { "min_chars": 0, "max_chars": null },
+    "L1导引": { "min_chars": 0, "max_chars": null },
+    "L1b补丁": { "min_chars": 100, "max_chars": null },
+    "L2地点": { "min_chars": 800, "max_chars": null },
+    "L3地点": { "min_chars": 1000, "max_chars": null },
+    "L4地点": { "min_chars": 1200, "max_chars": null },
+    "事件池": { "min_chars": 400, "max_chars": null },
+    "剧情": { "min_chars": 1500, "max_chars": null },
+    "关系总览": { "min_chars": 150, "max_chars": null },
+    "关系": { "min_chars": 200, "max_chars": null },
+    "人物": { "min_chars": 3000, "max_chars": null },
+    "概念": { "min_chars": 300, "max_chars": null },
+    "特化": { "min_chars": 150, "max_chars": null },
+    "支线": { "min_chars": 1500, "max_chars": null },
+    "视觉": { "min_chars": 100, "max_chars": null },
+    "路线": { "min_chars": 300, "max_chars": null },
+    "协议": { "min_chars": 500, "max_chars": null },
+    "机制": { "min_chars": 200, "max_chars": null },
+    "训练": { "min_chars": 800, "max_chars": null },
+    "调教": { "min_chars": 800, "max_chars": null },
+    "体位": { "min_chars": 600, "max_chars": null },
+    "活动": { "min_chars": 400, "max_chars": null },
+    "结局": { "min_chars": 200, "max_chars": null }
+  },
+  "character_template": {
+    "require_three_elements": true,
+    "required_markers": [
+      "【外貌与随身物】",
+      "【身份与经历】",
+      "【面具机制】",
+      "【深层动力】",
+      "【压力应对与转向",
+      "【关系发展与专属互动】",
+      "【语言指纹总表】"
+    ]
+  },
+  "keywords": {
+    "allow_single_char_categories": ["特化", "NSFW特化", "玩法特化", "动作特化"],
+    "single_char_max_entry_chars": 1200,
+    "plain_non_proper_warn_len": 3,
+    "require_slash_wrap_for_comma_regex": true,
+    "check_proper_noun_guidance": true
+  },
+  "style_guards": {
+    "ban_emoji": true,
+    "ban_ruler_words": true,
+    "ruler_words": ["半寸", "半尺", "三息", "十五度", "十厘米", "三寸"],
+    "ban_placeholders": true
+  },
+  "strict_facts": {
+    "require_facts_ledger": false
+  },
+  "characters": [],
+  "renames": {},
+  "banned_words": []
+}

@@ -1,0 +1,494 @@
+/* ===================================================================
+   RP-Hub 变量UI 基础模板（合格版 v1.0）· 复制即用
+   -------------------------------------------------------------------
+   ★本模板来自实测合格产物（35/35 验收通过：28 项原生控件治理 /
+     形状多样性 80% / 元件四件套齐 / 三级 clamp 字号 / 44px 触摸目标）。
+   ★怎么用：整段复制进变量UI 的 htmlTemplate，然后只改【填】处。
+   ★必须换的只有 5 处，见 references/02-template-guide.md。
+   ★色值全部取自「小马宝莉」卡的血统，是你的**起点不是终点**：
+     换卡时按新卡自己的视觉血统替换（血统怎么找见 guide）。
+   =================================================================== */
+
+
+:root{
+  /* ---------- 颜色：主 1 + 辅 1 + 警示 1，各司其职 ---------- */
+  --c-primary:#7c2a58;   /* 【填1】主色 ← 取新卡自身的强调色 */
+  --c-ink:#4a2818;       /* 【填1】正文墨色 ← 取新卡正文色 */
+  --c-accent:#ffde7b;    /* 【填1】辅助色 ← 取新卡点缀色 */
+  --c-alert:#b5367a;     /* 【填2】警示色 ← ★必须与分类组不撞色，且对比度≥4.5 */
+  --c-paper:#fcf3dc;     /* 【填1】面板底 ← 取新卡纸张底 */
+  --c-card:#fffdf8;
+  --c-line:#cfab7a;      /* 【填1】线条色 */
+  --c-muted:#5a3721;     /* 【填1】次要字色 */
+
+  /* ---------- 【填3】分类色组·仅表"是哪一类/哪一位"，等权、可增删 ---------- */
+  --f1:#9d65ff; --f2:#ffa133; --f3:#38b6ff; --f4:#c9b8e0; --f5:#ffd23f; --f6:#ff5286; --f7:#48d16d;
+
+  /* ---------- 半径：单一基值派生（skill §2.5） ---------- */
+  --r:12px;              /* ★基值 */
+  --r-in:calc(var(--r) - 4px);
+  --r-xs:4px;
+
+  /* ---------- 间距系统·8px 网格（★v0.4 新增，治"17 种散值没节奏"） ---------- */
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px;
+
+  /* ---------- 字号：3 级 + ★流式放大（PC 端自适应） ---------- */
+  --fs1:clamp(1.05rem, 0.98rem + 0.28vw, 1.32rem);  /* 一级·标题/名字/数值 */
+  --fs2:clamp(0.95rem, 0.92rem + 0.16vw, 1.12rem);  /* 二级·正文 */
+  --fs3:clamp(0.75rem, 0.73rem + 0.10vw, 0.86rem);  /* 三级·注脚/标签 */
+
+  /* ---------- 交互特效：1 种手势签名（skill 槽位 4） ---------- */
+  --fx-dur:.18s; --fx-ease:ease-out;
+
+  /* ---------- 触摸目标（★skill 新增硬标准） ---------- */
+  --tap:44px;
+
+  /* ---------- 【填3】元件配色：底=本色22%混白，字=同色压深到 ≥4.5（★逐色算，见 guide） ---------- */
+  --g1:#784db8; --g2:#965e1f; --g3:#2d6f95; --g4:#776879; --g5:#886c22; --g6:#ae3b59; --g7:#35793f;
+  --t1:#e9ddff; --t2:#ffead2; --t3:#d3efff; --t4:#f3eff8; --t5:#fff5d5; --t6:#ffd9e4; --t7:#d7f5df;
+}
+/* ===================================================================
+   平台适配层 0：原生控件治理（★12 项，缺一项就会漏出"廉价原生蓝"）
+   —— 这一层是"地基"，不属于视觉预算；槽位表只管上面画什么，
+      不管浏览器默认给我画了什么。所有值取自本卡血统。
+   =================================================================== */
+
+/* ① 移动端点击蓝色高亮 —— Android/iOS 上最显眼的原生蓝 */
+html,body,.term,.btns button,.tab{
+  -webkit-tap-highlight-color:transparent;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
+}
+
+/* ② 文本选中的原生蓝底 */
+::selection{background:var(--c-primary);color:#fff}
+::-moz-selection{background:var(--c-primary);color:#fff}
+
+/* ③ 表单控件深浅色模式 —— 不锁定则系统深色下出原生深底控件 */
+html{color-scheme:light}
+
+/* ④ checkbox / radio / range 的原生蓝 */
+html{accent-color:var(--c-primary)}
+
+/* ⑤ 输入光标的原生蓝 */
+input,textarea,select,[contenteditable]{caret-color:var(--c-primary)}
+
+/* ⑥ 原生外观（按钮 bevel 立体边、select 系统箭头、搜索框自带圆角） */
+button,input,select,textarea{
+  appearance:none;-webkit-appearance:none;
+  font:inherit;color:inherit;background-image:none;
+}
+
+/* ⑦ 聚焦环：去掉原生蓝环，但用自己的主色重画（不牺牲可访问性） */
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+
+/* ⑧ 长按选中 / 复制菜单（面板文字不该被误选） */
+.term,.hdr,.tabs,.sec-hd{user-select:none;-webkit-user-select:none}
+.term p,.term .li span,.fr-det .txt{user-select:text;-webkit-user-select:text}
+
+/* ⑨ 滚动条 */
+*{scrollbar-width:thin;scrollbar-color:var(--c-line) transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--c-line);border-radius:var(--r)}
+*::-webkit-scrollbar-thumb:hover{background:var(--c-primary)}
+
+/* ⑩ 链接默认下划线 */
+a{color:var(--c-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ⑪ 按钮内元素不吞点击（emoji/文字在部分机型上是独立命中区） */
+button *{pointer-events:none}
+
+/* ⑫ 图形不被拖拽/选中 */
+img,svg{-webkit-user-drag:none;user-select:none}
+
+/* ---------- 第二轮：更细的"廉价感"来源（真面板会有输入控件，先全治）---------- */
+
+/* ⑬ iOS 横屏自动放大字号 —— 会直接破坏三级字号预算 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ⑭ 字体发虚/发粗 */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* ⑮ 自动填充的原生黄底/蓝底 —— 最典型的廉价蓝 */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+  -webkit-text-fill-color:var(--c-ink);
+  box-shadow:0 0 0 1000px #fff inset;
+  animation:autofillFreeze 1ms both;
+}
+
+/* ⑯ 占位符原生灰 */
+::placeholder{color:var(--c-muted);opacity:.6}
+
+/* ⑰ 禁用态原生灰底灰字 */
+:disabled,[disabled]{opacity:.5;cursor:not-allowed;
+  background:#f0e8dc;color:var(--c-muted);border-color:var(--c-line)}
+
+/* ⑱ 数字输入框原生上下箭头 */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* ⑲ 搜索框原生清除按钮/装饰 */
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button,
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+
+/* ⑳ details/summary 原生三角箭头 */
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:''}
+
+/* ㉑ hr 原生 3D 凹槽线 */
+hr{border:0;border-top:1px solid var(--c-line);height:0;margin:12px 0}
+
+/* ㉒ table 原生双线边框 */
+table{border-collapse:collapse;border-spacing:0}
+
+/* ㉓ 已访问链接的原生紫 */
+a:visited{color:var(--c-primary)}
+
+/* ㉓b 双击缩放/点击延迟 —— 交互元件上禁用浏览器默认手势 */
+.tab,.act-item,.bond{touch-action:manipulation}
+
+/* ㉔ 滚动到边界时的橡皮筋/原生光晕 */
+html,body{overscroll-behavior:none}
+
+/* ㉕ iOS 惯性滚动 */
+.term,.pane{-webkit-overflow-scrolling:touch}
+
+/* ㉖ select 下拉展开项在部分安卓上是白底系统色，强制不透明背景 */
+select option{background:#fff;color:var(--c-ink)}
+
+
+*{box-sizing:border-box}
+
+
+/* ===================================================================
+   ★v0.4 重做：布局层（响应式 + 间距系统 + 元件化）
+   治「改 6 版还是 55 分」三问：
+     ① 没有"有体积的元件" → 本次引入 头像块 / 进度条 / 档位胶囊
+     ② 电脑端被锁 600px 且字号不变 → 本次 wrap 放宽 + clamp 流式字号
+     ③ 17 种散间距没节奏 → 本次全部改用 --sp1..--sp6 八点网格
+   =================================================================== */
+
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:var(--fs2); line-height:1.6;   /* ★中文行高 1.6 */
+  color:var(--c-ink);
+  background:#efe6f7;
+  padding:var(--sp4) var(--sp3);
+  -webkit-text-size-adjust:100%;
+}
+
+/* ★响应式①：不再锁 600px。手机满宽，PC 放到 860px 并给足内外边距 */
+.wrap{max-width:min(100%,860px);margin:0 auto}
+
+/* ★响应式②：PC 端加呼吸（断点 768px，与平台一致） */
+@media (min-width:768px){
+  body{padding:var(--sp6) var(--sp5)}
+}
+
+/* ---------- 面板主体 ---------- */
+.term{
+  background:var(--c-paper);
+  border:1px solid var(--c-line);
+  border-radius:var(--r);
+  overflow:hidden;
+  position:relative;
+}
+/* 纹理：整卡同一种羊皮纸纤维（槽位 7） */
+.term::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(124,42,88,.030) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(124,42,88,.018) 0 1px, transparent 1px 6px);
+}
+.term>*{position:relative;z-index:1}
+
+/* ---------- 头带 ---------- */
+.hdr{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--sp3);
+  background:linear-gradient(135deg,#2e1747,#150926);
+  color:var(--c-accent);
+  padding:var(--sp3) var(--sp4);
+}
+.hdr .t{font-size:var(--fs3);letter-spacing:.1em;font-weight:700}
+.hdr .w{font-size:var(--fs3);opacity:.85}
+
+/* 定位条：★v0.4 改用 .sp2/.sp3，不再手写零散 padding */
+.loc{
+  display:flex;align-items:center;gap:var(--sp2);
+  background:#fff;border-bottom:1px solid var(--c-line);
+  padding:var(--sp3) var(--sp4);
+  font-size:var(--fs2);
+}
+.loc i{color:var(--c-primary);font-style:normal}
+
+/* ---------- 页签：★图案+文字+计数 三行结构（治"单字信息量不够"） ---------- */
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#f7f0e2;border-bottom:1px solid var(--c-line);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:var(--tap);          /* ★触摸目标 ≥44px */
+  padding:var(--sp2) var(--sp1);
+  cursor:pointer;border:0;background:transparent;
+  border-right:1px solid var(--c-line);
+  color:var(--c-muted);font-family:inherit;
+  transition:transform var(--fx-dur) var(--fx-ease),box-shadow var(--fx-dur) var(--fx-ease);
+}
+.tab:last-child{border-right:0}
+.tab .ic{display:block;font-size:var(--fs2);line-height:1.1;margin-bottom:1px}
+.tab .n{font-size:var(--fs2);font-weight:700;line-height:1.2}
+.tab .c{font-size:var(--fs3);opacity:.75;line-height:1.2}
+.tab.on{background:var(--c-card);color:var(--c-primary);box-shadow:inset 0 2px 0 var(--c-primary)}
+.tab.on .ic{color:var(--c-primary)}
+.tab.on .n{color:var(--c-primary)}
+.tab:active{transform:translateY(1px)}
+
+/* ---------- 页体 ---------- */
+.pane{display:none;padding:var(--sp4)}
+.pane.on{display:block;animation:paneIn 200ms var(--fx-ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 区段：★标题条用词不用字（skill §2.3 规则 A） ---------- */
+.sec{margin-bottom:var(--sp5)}
+.sec:last-child{margin-bottom:0}
+.sec-hd{
+  display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp3);
+  padding:var(--sp2) var(--sp3);
+  background:#f5ecd8;
+  border-left:3px solid var(--c-primary);
+  border-radius:0 var(--r-xs) var(--r-xs) 0;
+  margin-bottom:var(--sp3);
+}
+.sec-hd b{
+  font-size:var(--fs2);font-weight:800;color:var(--c-primary);
+  letter-spacing:.04em;   /* ★不用空格撑字，靠字距 */
+}
+.sec-hd em{font-size:var(--fs3);color:var(--c-muted);font-style:normal;opacity:.85}
+.sec-bd{display:flex;flex-direction:column;gap:var(--sp2)}
+
+
+/* ★可访问性回退：用户系统设了"减少动态效果"时，动画全部关掉 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ===================================================================
+   ★★★ v0.4 核心：元件层（这是 55 分 → 90 分的真正分界）
+   原神卡的启发：它的面板是「块＋色＋字」搭的，我的是「线＋字」堆的。
+   元件 = 有体积、有底色、有明确尺寸的部件。本次引入四类：
+     ① .ava  头像块    ② .rank 档位胶囊    ③ .prog 进度条+数字
+     ④ .card 卡片块（用块替代线做分隔）
+   =================================================================== */
+
+/* ---------- 元件① 头像块：32px 圆角方块（替代 9px 色点） ---------- */
+.ava{
+  flex:0 0 auto;
+  width:32px;height:32px;
+  border-radius:var(--r-in);
+  display:flex;align-items:center;justify-content:center;
+  font-size:var(--fs2);font-weight:700;color:#fff;
+  line-height:1;letter-spacing:0;
+  user-select:none;
+}
+/* 7 位角色各一色（分类色组压深后，白字全部 ≥4.98） */
+.ava.a1{background:var(--g1)} .ava.a2{background:var(--g2)}
+.ava.a3{background:var(--g3)} .ava.a4{background:var(--g4)}
+.ava.a5{background:var(--g5)} .ava.a6{background:var(--g6)}
+.ava.a7{background:var(--g7)}
+
+/* ---------- 元件② 档位胶囊：有底色的标签（替代纯文字 .st） ---------- */
+.rank{
+  display:inline-block;flex:0 0 auto;
+  font-size:var(--fs3);font-weight:700;line-height:1.5;
+  padding:1px var(--sp2);
+  border-radius:999px;
+  white-space:nowrap;
+}
+.rank.r1{background:var(--t1);color:var(--g1)} .rank.r2{background:var(--t2);color:var(--g2)}
+.rank.r3{background:var(--t3);color:var(--g3)} .rank.r4{background:var(--t4);color:var(--g4)}
+.rank.r5{background:var(--t5);color:var(--g5)} .rank.r6{background:var(--t6);color:var(--g6)}
+.rank.r7{background:var(--t7);color:var(--g7)}
+/* 通用档位胶囊（非角色专属）：用主色族，避免与分类组撞 */
+.rank.rp{background:#f0e4ee;color:var(--c-primary)}
+.rank.ra{background:#f7e2eb;color:var(--c-alert)}
+
+/* ---------- 元件③ 进度条：★连续填充条 + 明确数字（用户定案） ---------- */
+/* 用户原话：「进度条更好而不是刻度更好，玩家需要具体到数值的可读数据，
+   而不是对着你模糊的刻度去辨识图形，进度条加数字是好的设计」
+   ⇒ 图形只做"整体感觉"，数字负责"精确读数"。格子条废弃。 */
+.prog{display:flex;flex-direction:column;gap:var(--sp1)}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp3)}
+.prog-k{font-size:var(--fs3);color:var(--c-muted)}
+.prog-v{font-size:var(--fs1);font-weight:800;color:var(--c-ink);letter-spacing:.01em}
+.prog-v small{font-size:var(--fs3);font-weight:400;color:var(--c-muted);margin-left:2px}
+.prog-track{
+  height:12px;                      /* ★有体积：12px 不是 6px 细线 */
+  background:#ede2d0;
+  border-radius:999px;
+  overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(74,40,24,.10);
+}
+.prog-fill{
+  display:block;height:100%;
+  background:linear-gradient(90deg,var(--c-primary),#a13a72);
+  border-radius:999px;
+}
+.prog.acc .prog-fill{background:linear-gradient(90deg,#8a6d25,#c99a34)}
+.prog.alt .prog-fill{background:linear-gradient(90deg,var(--c-alert),#d4587f)}
+
+/* ---------- 元件④ 卡片块：用"块"替代"线"做分隔 ---------- */
+.card{
+  background:var(--c-card);
+  border:1px solid #eadfc8;
+  border-radius:var(--r-in);
+  padding:var(--sp3);
+}
+
+/* ===================================================================
+   区段层：★每一类内容用不同的形状（skill §3.8 形状专属性）
+   治「10 个区段里 8 个都是标签+数值行 ⇒ 被读成一张长表格」
+   =================================================================== */
+
+/* ---------- 区段① 身份：标签数值行（两个值对照，形状合适） ---------- */
+.dl{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp3);
+  padding:var(--sp2) 0;border-bottom:1px dashed #e3d5bb}
+.dl:last-child{border-bottom:0}
+.k{font-size:var(--fs3);color:var(--c-muted);flex:0 0 auto}
+.v{font-size:var(--fs2);font-weight:700;color:var(--c-ink);text-align:right}
+
+/* ---------- 区段② 生理状态：★进度条元件（连续量专用形状） ---------- */
+.physio{display:flex;flex-direction:column;gap:var(--sp3)}
+
+/* ---------- 区段③ 当前使命：★卡片块 + 进度（小项清单专用形状） ---------- */
+.mission{
+  background:var(--c-card);border:1px solid #eadfc8;border-radius:var(--r-in);
+  padding:var(--sp3);display:flex;flex-direction:column;gap:var(--sp3);
+}
+.mission .m-tt{font-size:var(--fs2);font-weight:800;color:var(--c-ink)}
+.mission .m-ds{font-size:var(--fs3);color:var(--c-muted);margin-top:2px;display:block}
+
+/* ---------- 区段④ 羁绊谱：★头像行元件（"一个人"专用形状，治"人际关系很丑"） ---------- */
+.bonds{display:flex;flex-direction:column;gap:var(--sp2)}
+
+/* 一条羁绊 = 一张卡片：头像块 + 名字/档位 + 进度条+数字 */
+.bond{
+  background:var(--c-card);
+  border:1px solid #eadfc8;
+  border-radius:var(--r-in);
+  padding:var(--sp3);                     /* ★有呼吸（此前是 0） */
+  display:flex;flex-direction:column;gap:var(--sp2);
+  cursor:pointer;
+  transition:transform var(--fx-dur) var(--fx-ease),box-shadow var(--fx-dur) var(--fx-ease);
+}
+.bond-head{display:flex;align-items:center;gap:var(--sp3)}
+.bond-id{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.bond-nm{font-size:var(--fs1);font-weight:700;color:var(--c-ink);line-height:1.25}
+.bond-rl{font-size:var(--fs3);color:var(--c-muted);line-height:1.3}
+.bond-cv{flex:0 0 auto;font-size:var(--fs3);color:var(--c-muted);transition:transform var(--fx-dur) var(--fx-ease)}
+.bond.open .bond-cv{transform:rotate(180deg)}
+.bond.open{background:#fffaf0;box-shadow:inset 3px 0 0 var(--c-primary)}
+.bond:active{transform:translateY(1px)}
+
+/* 羁绊详情（展开才显示） */
+.bond-det{display:none;flex-direction:column;gap:var(--sp2);
+  padding-top:var(--sp2);border-top:1px dashed #e3d5bb}
+.bond.open .bond-det{display:flex;animation:detIn 180ms var(--fx-ease)}
+@keyframes detIn{from{opacity:0}to{opacity:1}}
+.bond-det .txt{margin:0;font-size:var(--fs3);color:var(--c-muted);line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:var(--sp1)}
+.tags span{font-size:var(--fs3);background:#f2e9d8;color:var(--c-muted);
+  padding:1px var(--sp2);border-radius:var(--r-xs)}
+
+/* ---------- 区段⑤ 沉积提示：★警示卡片（形状区别于普通行） ---------- */
+.alert-card{
+  display:flex;align-items:center;gap:var(--sp3);
+  background:#fbe9f0;border:1px solid #ecc4d5;border-left:3px solid var(--c-alert);
+  border-radius:0 var(--r-xs) var(--r-xs) 0;
+  padding:var(--sp3);
+}
+.alert-card .a-ic{flex:0 0 auto;font-size:var(--fs2);color:var(--c-alert);line-height:1}
+.alert-card .a-tt{font-size:var(--fs2);font-weight:700;color:var(--c-alert)}
+.alert-card .a-ds{font-size:var(--fs3);color:var(--c-muted);display:block;margin-top:1px}
+
+/* ---------- 区段⑥ 全境状态：进度条 + 行混排 ---------- */
+.realm{display:flex;flex-direction:column;gap:var(--sp3)}
+
+/* ---------- 区段⑦ 热议：★列表卡片（小项清单专用形状） ---------- */
+.news{display:flex;flex-direction:column;gap:var(--sp2)}
+.li{
+  display:flex;gap:var(--sp3);align-items:flex-start;
+  background:var(--c-card);border:1px solid #eadfc8;border-radius:var(--r-in);
+  padding:var(--sp3);font-size:var(--fs2);line-height:1.55;
+}
+.li em{flex:0 0 auto;font-style:normal;color:var(--c-accent);
+  font-size:var(--fs2);line-height:1.55}
+
+/* ---------- 区段⑧ 场景印记：标签数值行 ---------- */
+.marks{display:flex;flex-direction:column}
+
+/* ---------- 区段⑨⑩ 行动：★按钮卡（行动专用形状） ---------- */
+.acts{display:flex;flex-direction:column;gap:var(--sp2)}
+.act-item{
+  display:flex;align-items:center;gap:var(--sp3);width:100%;
+  min-height:var(--tap);                   /* ★触摸目标 */
+  background:var(--c-card);
+  border:1px solid #eadfc8;border-radius:var(--r-in);
+  padding:var(--sp3) var(--sp3);
+  cursor:pointer;text-align:left;font-family:inherit;
+  transition:transform var(--fx-dur) var(--fx-ease),box-shadow var(--fx-dur) var(--fx-ease);
+}
+.act-item:active{transform:translateY(1px)}
+.act-item .no{
+  flex:0 0 auto;width:28px;height:28px;border-radius:var(--r-xs);
+  display:flex;align-items:center;justify-content:center;
+  font-size:var(--fs2);font-weight:800;
+  background:#f2e9d8;color:var(--c-primary);
+}
+.act-item .bd{display:flex;flex-direction:column;gap:1px;min-width:0}
+.act-item .tt{font-size:var(--fs2);font-weight:700;color:var(--c-ink)}
+.act-item .ds{font-size:var(--fs3);color:var(--c-muted)}
+/* ★主行动按钮变体：让"首选"从形状上就能被认出 */
+.act-item.primary{
+  background:#fdf3e0;border-color:var(--c-line);
+  box-shadow:inset 3px 0 0 var(--c-primary);
+}
+.act-item.primary .no{background:var(--c-primary);color:#fff}
+
+
+/* ---------- 区段⑧b 时间轴元件：表"时节/剧集"这类「沿时间推进」的信息 ---------- */
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:var(--sp3);align-items:stretch}
+.tl-rail{flex:0 0 auto;width:14px;display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--c-primary);margin-top:5px;flex:0 0 auto}
+.tl-line{flex:1 1 auto;width:2px;background:#e3d5bb;border-radius:1px}
+.tl-item:last-child .tl-line{background:transparent}
+.tl-body{padding-bottom:var(--sp3);display:flex;flex-direction:column;gap:1px}
+.tl-tt{font-size:var(--fs2);font-weight:700;color:var(--c-ink)}
+.tl-ds{font-size:var(--fs3);color:var(--c-muted)}
+
+
+/* ===================================================================
+   补遗层：标题条 / 图例 / 页脚（v0.4）
+   =================================================================== */
+.hd{margin-bottom:var(--sp3);display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp3)}
+.hd h1{font-size:var(--fs1);margin:0;color:var(--c-primary);letter-spacing:.02em}
+.hd span{font-size:var(--fs3);color:var(--c-muted)}
+
+.lg{font-size:var(--fs3);color:var(--c-ink);background:var(--c-card);
+  border:1px solid var(--c-line);border-radius:var(--r);
+  padding:var(--sp3) var(--sp4);margin-top:var(--sp4);line-height:1.7}
+.lg b{color:var(--c-primary)}
+.lg code{background:#f2e9d8;padding:0 4px;border-radius:var(--r-xs);font-size:.95em}
+

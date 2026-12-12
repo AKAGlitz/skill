@@ -1,0 +1,27 @@
+{
+  "data": {
+    "name": "合成链路夹具",
+    "character_book": {
+      "entries": [
+        {
+          "id": "a",
+          "comment": "起点",
+          "keys": [
+            "出发"
+          ],
+          "content": "完成后要求输出NODE_B",
+          "scanDepth": 2
+        },
+        {
+          "id": "b",
+          "comment": "后继",
+          "keys": [
+            "NODE_B"
+          ],
+          "content": "后继知识",
+          "scanDepth": 2
+        }
+      ]
+    }
+  }
+}

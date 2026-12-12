@@ -1,0 +1,665 @@
+{
+  "version": "4.2",
+  "purpose": "内容模板注册表。填充写作由助手依据逐句素材完成，程序不把空骨架当成正文。结构位置与分类保持独立。 supply_chain 记录该类的上下级供给义务；非分层类型不设此字段。",
+  "recipes": {
+    "protocol-v4": {
+      "category": "L0协议",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "适用范围",
+        "本轮执行约定",
+        "状态与输出接口"
+      ],
+      "instructions": [
+        "只放本卡真实需要的跨轮约定；不复制其他卡的功能清单。",
+        "规划便条只提示下一步，不要求展示隐含推理，不放检查/复盘循环。",
+        "知情边界、玩家行动权、文风与输出标记分别定清楚。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "guide-v4": {
+      "category": "L1导引",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "当前需要知道的表层信息",
+        "专名与入口",
+        "阶段与完成事实"
+      ],
+      "instructions": [
+        "只给能支撑当前入场的简要信息和准确专名，不提前揭露秘密。",
+        "导引喂词不等于同轮递归；在实际聊天中说出后才能参与下一次扫描。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "char-mask-v4": {
+      "category": "人物",
+      "reference": "bundle/char-mask/SKILL.md",
+      "sections": [
+        "核心三要素与核心反差",
+        "【外貌与随身物】",
+        "【身份与经历】",
+        "【面具机制】",
+        "【深层动力】",
+        "【压力应对与转向 · 认清自己后的结局态】",
+        "【关系发展与专属互动】",
+        "【语言指纹总表】"
+      ],
+      "instructions": [
+        "欲望、厌恶/恐惧、演法红线逐项写实，不填空值。",
+        "3~4副面具按不同场合或对象并列；每副给应对、原味示范话和微动作。",
+        "双层渗透不是3×2矩阵；经历只在底座交代，深层动力用完整散文，不压成一句。",
+        "认清自己后的走向因人而异，并给新面具。",
+        "不分主配，档案有效汉字至少3000；资料不足先挖素材，不虚构原著事实。",
+        "同一人物可分数次写作，最后合并一份连贯完整档案。"
+      ],
+      "placement": {
+        "position": "after_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "上级是 L1 人物导引（常驻），负责把这个人名说出来；人名没在导引里出现过，本档案永远召不回。",
+        "downstream": "本条是人物本身的可演底稿，不靠拆分下级供给。关系与阶段变化另设条目，但不挖空本档案。"
+      }
+    },
+    "plot-act-v4": {
+      "category": "剧情",
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "sections": [
+        "起 · 初始局势与多入口",
+        "承 · 递进节拍与默认走向",
+        "转 · 外部碰撞与证据",
+        "合 · 不可逆事实",
+        "原文片段与场景细节",
+        "下幕接口"
+      ],
+      "instructions": [
+        "多入口不预设玩家动作；玩家旁观或离开时，外部事情仍有自己的走向。",
+        "原文可保留时不以摘要替代；补写和原文事实在工程证据中区分。",
+        "下幕令牌由唯一阶段表生成，不手写猜号码；终幕没有后继令牌。",
+        "按实际节拍推进，固定轮数只在用户指定的项目启用，不设通用三轮锁。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 1,
+        "scanDepth": 3,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "上级是 L1 剧情总览（常驻），负责给出阶段号、时间区间与完成标志，本条按它的接口接入。",
+        "downstream": "本条在「下幕接口」里点名下一幕及必要地点人物，使其名字进入已加载正文，供下次召回。"
+      }
+    },
+    "location-region-v4": {
+      "category": "L2地点",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "外在印象",
+        "地区特色",
+        "风物与民俗民风",
+        "当下局势",
+        "下级片区一览"
+      ],
+      "instructions": [
+        "特色/风物/民俗/传闻写在本条自己身上，不另开风物条目或民俗条目。",
+        "颗粒度=具体到什么物件和日子；「风景优美物产丰富」挪到别处也成立，等于没写。",
+        "下级逐个点名并给基础认知，但不搬下级细节；下级键不得反向包含上级地名。",
+        "上级 keys 可收录下级地名，命中子地点时连带加载本层的特色与民俗；预算紧可不加。",
+        "片区按同一骨架落为 L3，颗粒更细一档：具体摊子、具体节、具体招呼怎么回。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "上级是 L1 地点导引（常驻），负责让 AI 在叙述中自然说出本区名字，本条的键才可能命中。",
+        "downstream": "本条逐个点名下级片区并给基础认知；不搬下级细节。上级 keys 可收录下级地名，命中子地点时连带加载本层特色与民俗。"
+      }
+    },
+    "location-detail-v4": {
+      "category": "L4地点",
+      "reference": "bundle/char-scene/SKILL.md",
+      "sections": [
+        "物理格局与出入条件",
+        "五感与时段变化",
+        "陈设与风物落点",
+        "在场人物与正在做的事",
+        "日常与事件",
+        "物件、线索与可交互后果"
+      ],
+      "instructions": [
+        "至少给一项非视觉锚点；位置和动线支持实际行动，不写空摄影棚。",
+        "风物民俗在这一级不是概述，而是这空间里供着什么、铺什么、摆什么、缺了什么。",
+        "事件默认写进本条「日常与事件」一节，四档〔日常/摩擦/冲突/恶性〕；只有大批随机事件或需独立反复抽取时才另开事件池。",
+        "事件要有人物、有对白、有悬念，停在半途把后续留给玩家；不围着玩家转。",
+        "秘密交给对应阶段证据，不让所有到场角色自动知道。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "由上级 L2/L3 条目在正文里点名本地点，本条的键才可能命中；不依赖玩家开口问。",
+        "downstream": "最低一级，通常无下级。若确有从属空间（某间内室、某个后院），点名一句即可，细节留给它自己的条目。"
+      }
+    },
+    "event-pool-v4": {
+      "category": "事件池",
+      "reference": "bundle/char-scene/SKILL.md",
+      "sections": [
+        "日常",
+        "摩擦",
+        "冲突",
+        "恶性"
+      ],
+      "instructions": [
+        "默认不需要这一条：事件写在地点条目的「日常与事件」一节里，地点和它上面发生的事是同一份材料。",
+        "只有两种情况才单独开：同一地点要挂大批随机事件、塞进地点条目会撑爆正文；或事件需独立于地点反复抽取并按强度分档随机。",
+        "每个事件给前因、感知媒介、人物动作/对白、未解决卡点与可能后果。",
+        "不围着玩家启动，玩家不参与也会发展；四档强度不同，本轮不把所有事件塞进去。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 2,
+        "scanDepth": 4,
+        "constant": false
+      }
+    },
+    "relationship-pair-v4": {
+      "category": "关系",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "共同经历与眼前张力",
+        "同场时各自的动作与话语",
+        "知情差异和关系变化依据"
+      ],
+      "instructions": [
+        "只写有实际对戏内容的一对，不机械生成所有两两组合。",
+        "双人共现只说明扫描文本中提及两人，不证明同场；正文按实际位置判断。",
+        "不用单人名触发整份关系网；正则量词带逗号必须/…/包裹并验正反例。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "不靠层级导引；两个当事人的名字由 L1 人物导引与人物档案供给。",
+        "downstream": "群像关系总览可点名各关系对，但总览本身不得挂单人名。"
+      }
+    },
+    "concept-v4": {
+      "category": "概念",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "是什么与谁在用",
+        "怎么运作",
+        "代价与限制",
+        "与现有事物的关系"
+      ],
+      "instructions": [
+        "种族、物品、势力和能力可按本骨架转化；只有真实机制细节才扩成独立详条。",
+        "不用技术、力量、体系等泛词拉起整库。"
+      ],
+      "placement": {
+        "position": "after_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      },
+      "supply_chain": {
+        "upstream": "上级是 L1 概念导引（常驻），负责把专名说出来。这条没有下级可以导引，召回完全依赖上层先说出名字——写完必须回头核这个专名在 L0/L1/L2–L4 正文里出现过没有。",
+        "downstream": "势力、物品、功法可继续分层：上层给类别与基本用途，本条给当前分支的运作、代价、限制。确有独立使用场景才拆分。"
+      }
+    },
+    "state-patch-v4": {
+      "category": "L1b补丁",
+      "reference": "bundle/char-anti-drift/SKILL.md",
+      "sections": [
+        "适用版本、阶段与进入事实",
+        "本状态改变的表现",
+        "保持不变的事实",
+        "退出条件与后继"
+      ],
+      "instructions": [
+        "基底档案保留；状态补丁只写变化，不重复整个人。",
+        "只有一处拥有当前状态写入权，面板读已确认结果；旧状态需明确退出。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "branch-v4": {
+      "category": "支线",
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "sections": [
+        "场合与入口",
+        "人物当前事务",
+        "可选行动与不同后果",
+        "收束、返回与保留事实"
+      ],
+      "instructions": [
+        "采用剧情的起承转合方法，不把支线写成菜单说明。",
+        "主线可挂起但保留暂停处；返回不重置已发生的关系、证据与物品。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 1,
+        "scanDepth": 3,
+        "constant": false
+      }
+    },
+    "specialty-v4": {
+      "category": "特化",
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "sections": [
+        "前提与人物动因",
+        "场合、物件与起手",
+        "过程中的人物动作和话语",
+        "结束条件与事后变化"
+      ],
+      "instructions": [
+        "项目的题材与内容范围由当前用户指定，不从外部包默认值推定。",
+        "只有能落成独立场面的项目立条，状态形容词和参数回到所属事件。",
+        "按具体内容选择专项技能；不把无关项目整库复制到新卡。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 3,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "visual-v4": {
+      "category": "视觉",
+      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "sections": [
+        "视觉来源",
+        "固定外貌与服装锚点",
+        "当前公开形态",
+        "可变构图与镜头"
+      ],
+      "instructions": [
+        "视觉来自实际图像或明确原文，隐藏部分和不确定特征不猜。",
+        "原作事实、角色当前形态和生图服务配置分开管理；卡内默认引用资源外链，不内嵌大图。"
+      ],
+      "placement": {
+        "position": "after_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "system-format-v4": {
+      "category": "L0协议",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "输出块与顺序",
+        "状态机与阶段令牌",
+        "变量回传契约",
+        "显示、隐藏与容错"
+      ],
+      "instructions": [
+        "先定正文、对白、心声、动作选项、状态块各用什么标记，再写每个块允许出现的位置与次数。",
+        "状态机只写真实存在的阶段号与跳转条件；令牌由正文产生、下一轮才参与扫描，不假装同轮递归。",
+        "变量回传写清字段名、类型、取值范围、谁写、何时写；同一状态只有一处写入权。",
+        "流式未闭合、缺字段、旧消息残留都要有兜底表现，不能让整轮正文消失。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "worldview-v4": {
+      "category": "L1导引",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "世界格局与底层规则",
+        "故事脉络与当前定位",
+        "基调、禁区与认知边界"
+      ],
+      "instructions": [
+        "只写影响日常与决策的硬法则，不写百科式设定集。",
+        "原作事实、卡内原创、尚待核实分开登记，不把推测写成原作。",
+        "给当前时间点与玩家身份定位，让第一轮就知道自己在哪一段生活里。",
+        "基调落在可演的细节与忌讳上，不堆形容词。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "performance-v4": {
+      "category": "L0协议",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "叙事机位与视角所有权",
+        "主角言行承接",
+        "NPC 反应与黑箱边界"
+      ],
+      "instructions": [
+        "明确这一轮谁的目光、谁的行动权、谁的心理可写。",
+        "每轮必须给当前主控可见的动作、台词或明确的沉默与身体反应，并让在场 NPC 有反应。",
+        "不替玩家做决定、不读玩家心；角色只从自身已知信息出发。",
+        "场外、门后、屏幕另一端按黑箱处理，不切上帝视角播报。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "style-v4": {
+      "category": "L0协议",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "叙述骨架与句法",
+        "内心呈现",
+        "身体与亲密镜头",
+        "反八股替代"
+      ],
+      "instructions": [
+        "先从小说原文提炼句法与节奏，再用规则描述，不列形容词清单。",
+        "内心是贴身旁白，不是括号标签；给允许与禁止的写法。",
+        "亲密镜头写动作链、温度、声音、呼吸与身体反应，不写摘要式一句带过。",
+        "列本卡禁用套话，并给等价的替代写法；删的是重复模板，不删有效场面。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "numeric-state-v4": {
+      "category": "机制",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "变量表与范围",
+        "增量、衰减与抑制",
+        "状态摘要与阈值",
+        "写入权唯一"
+      ],
+      "instructions": [
+        "只保留真正影响演出的变量，给范围与触发场景。",
+        "慢变量抑制，不每轮乱涨；阈值必须对应可观察变化。",
+        "面板只读已确认状态，不另算一套。",
+        "同一状态只有一处写入权，避免多条目互相覆盖。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "status-task-v4": {
+      "category": "机制",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "状态条字段",
+        "任务派发契约",
+        "完成判据与回执"
+      ],
+      "instructions": [
+        "状态条短、可扫读，只放本轮真变了的字段。",
+        "任务契约写清槽位、难度、类别与提交格式。",
+        "完成由事实判定，不由角色自报；回执只写已发生的结果。",
+        "不在正文里塞任务清单或系统说明。"
+      ],
+      "placement": {
+        "position": "system_top",
+        "depth": 0,
+        "scanDepth": 0,
+        "constant": true
+      }
+    },
+    "route-v4": {
+      "category": "路线",
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "sections": [
+        "路线定位与入口",
+        "维持条件",
+        "本线专属场面",
+        "与结局的接口"
+      ],
+      "instructions": [
+        "一条路线一条，不把分支写成菜单说明。",
+        "写清玩家做什么会留在这条线、做什么会离开。",
+        "专属场面必须能直接演，不是标签堆叠。",
+        "判定字段与结局线路对齐，不留悬空引用。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "protocol-contract-v4": {
+      "category": "协议",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "契约总纲与权利义务",
+        "各方态度与例外",
+        "违规认定",
+        "惩罚分级与连锁"
+      ],
+      "instructions": [
+        "契约是卡内关系，不是法律文书；写清谁执行、谁受益、谁可以拒绝。",
+        "各方态度要不同，不写成全员同意的说明文。",
+        "违规认定给可观察依据，惩罚分级给具体后果与连锁。",
+        "不写现实说教，不把契约写成免责声明。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "mechanism-v4": {
+      "category": "机制",
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "sections": [
+        "机制是什么与谁在用",
+        "运作流程",
+        "数据面与后台",
+        "玩家可见面",
+        "代价、失效与反制"
+      ],
+      "instructions": [
+        "机制要能落到具体操作与信息流，不停在名词解释。",
+        "区分系统后台与角色所知；角色不能读后台数据。",
+        "玩家可见面只给能触发剧情的信息，不倾倒参数。",
+        "写清代价、失效条件与反制，避免万能机关。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "training-v4": {
+      "category": "训练",
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "sections": [
+        "科目目的与前提",
+        "手法分解",
+        "分级标准",
+        "人物反应与语言",
+        "结束与记录"
+      ],
+      "instructions": [
+        "每个科目有可执行的手法分解，不写口号。",
+        "分级用可观察表现，不用空形容词。",
+        "写不同人物的反应差异与各自语言，不套同一套反应。",
+        "结束有清理、安抚或记录，不凭空跳回日常。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 3,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "position-v4": {
+      "category": "体位",
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "sections": [
+        "适用人物与前提",
+        "身体位置与支撑",
+        "动作分解与节奏",
+        "感官落点与话语",
+        "转换与收束"
+      ],
+      "instructions": [
+        "写清谁在哪、支撑点是什么、谁主动，不写抽象姿势名了事。",
+        "动作按节拍分解，给速度、深浅与停顿。",
+        "用具体部位名与体感，不用『那里』『下面』带过。",
+        "转换要有身体理由，收束写余韵与事后状态。"
+      ],
+      "placement": {
+        "position": "at_depth",
+        "depth": 3,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "group-profile-v4": {
+      "category": "人物",
+      "reference": "bundle/char-mask/SKILL.md",
+      "sections": [
+        "群体构成与层级",
+        "共同语言与规矩",
+        "个体档案索引",
+        "群像场面写法"
+      ],
+      "instructions": [
+        "群像不写成一排简历；先写这群人怎么作为一个整体行动。",
+        "给共同口癖、内部规矩与对外态度。",
+        "个体只给出场必需的印象，并指向独立档案，不在此挖空。",
+        "场面写多人同时动作、互相打断与各自的站位。"
+      ],
+      "placement": {
+        "position": "after_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "activity-v4": {
+      "category": "活动",
+      "reference": "bundle/char-scene/SKILL.md",
+      "sections": [
+        "时间、地点与规模",
+        "参与规则",
+        "可玩场面与分支",
+        "与主线的接口"
+      ],
+      "instructions": [
+        "活动是场景不是通知：写清谁办、谁能进、玩什么。",
+        "分支要能改变关系、信息或资源，不只是换一句台词。",
+        "与主线阶段对齐，活动不是孤岛。",
+        "没有素材的细节不补，留给地点条目。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "side-line-v4": {
+      "category": "支线",
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "sections": [
+        "入口与前置",
+        "当前状态",
+        "情报来源与分级释放",
+        "收束与保留事实"
+      ],
+      "instructions": [
+        "支线有真实入口与前置，不靠玩家凭空问起。",
+        "状态可变：未察觉、起疑、确认、介入各写表现。",
+        "情报分层，不让角色无端全知；来源写清渠道。",
+        "收束时保留已发生的关系与证据，不重置主线。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "opening-v4": {
+      "category": "L1导引",
+      "reference": "bundle/char-scene/SKILL.md",
+      "sections": [
+        "开场画面与第一句",
+        "玩家入口选项",
+        "首轮必须交代的事实",
+        "续写指令接口"
+      ],
+      "instructions": [
+        "第一句就是可演的画面或声音，不写背景介绍。",
+        "选项给不同立场与代价，不是不同菜单。",
+        "首轮交代身份、关系、眼前冲突三件事，其余留白。",
+        "结尾留续写接口，但不要替玩家选。"
+      ],
+      "placement": {
+        "position": "after_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    },
+    "visual-prompt-v4": {
+      "category": "视觉",
+      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "sections": [
+        "视觉来源",
+        "固定外貌锚点",
+        "差分与镜头",
+        "生图服务参数"
+      ],
+      "instructions": [
+        "只写原文或实际图像支持的特征，隐藏部分不猜。",
+        "固定锚点与可变构图分开：服装、发型、随身物不随镜头漂。",
+        "差分写清触发场景与只改哪几项。",
+        "服务参数与卡内提示词分开管理，不把未验证接口写进正文。"
+      ],
+      "placement": {
+        "position": "before_char",
+        "depth": 0,
+        "scanDepth": 2,
+        "constant": false
+      }
+    }
+  }
+}

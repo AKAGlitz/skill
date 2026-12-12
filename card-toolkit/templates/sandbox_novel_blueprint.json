@@ -1,0 +1,1267 @@
+{
+  "version": "1.0",
+  "name": "箱庭小说转卡世界书蓝图",
+  "purpose": "把一部小说转成箱庭式角色卡的世界书蓝图：先定要立哪些条目、每条装什么、每条从原文哪里取材，再填成 production_intake.json 交给 plan_card 分批写作。它不是通用内容填充表；没有原文证据的条目就不立。",
+  "usage": [
+    "先按 scales 与 when 裁剪 families，再把启用的 family 展开成 entries；count 为 n 的条目按小说实际数量取，不为凑数拆条。",
+    "每条任务的 source_refs 必须指向真实可读的原文行段；must_facts 只摘原文能核对的事实，推测另记待核实。",
+    "template_id 必须已在 templates/entry_recipes.json 注册；新族先在注册表登记再使用。",
+    "default_weight 是相对权重，最终按用户 target_total_chars 归一；这里的数字不是绝对字数。",
+    "代表稿先行：首个主角、首个地点、第一幕各一条，通过审稿后才开同类批次。"
+  ],
+  "conventions": {
+    "source_refs": "每条任务至少一个真实可读的原文行段（source_id + start_line + end_line），禁止只写章节名或『见原文』。",
+    "must_facts": "从原文摘出的、该条必须成立的事实；不把推测、同人补写与用户设定混成原作事实。",
+    "count": "n 表示按小说实际数量；若某种关系或地点只出现一次，不为了目录整齐重复立条。",
+    "budget": "default_weight 只用于相对分配；人物有效汉字不分主配，其他类别取项目 card_standard。",
+    "scale": "core 不写卡不成立；sandbox 是箱庭日常与关系网；mature 是 NSFW 库，按用户尺度启用；optional 有素材才写。",
+    "entry_id": "建议 三位序号_族id_两位序号，例如 120_main-character_01。",
+    "comment": "【族标签】具体名，与 category 分开；不要用文件名当条目名。"
+  },
+  "scales": {
+    "core": "不写卡就不成立的骨架：输出契约、世界观、演出、文风、剧情表、结局规则、地点与人物总则、主角与核心 NPC。",
+    "sandbox": "箱庭可玩性：地点、活动、群聊、手机终端、商城、支线与关系网。",
+    "mature": "NSFW 与调教库：训练、调教、特化、体位；只有用户要求该尺度时才启用。",
+    "optional": "有明确素材或用户要求才写：生图提示词、事件池、大型活动、多线结局。"
+  },
+  "intake_mapping": {
+    "note": "family 展开成 production_intake.json 的 entries 时按此字段映射。",
+    "fields": {
+      "id": "三位序号_族id_两位序号",
+      "comment": "【族标签】具体名",
+      "category": "family.category",
+      "template_id": "family.template_id",
+      "scenario": "这条要解决的具体场景（谁在什么情况下会遇到它）",
+      "must_facts": "从 family.novel_evidence 摘出的可核对事实",
+      "source_refs": "原文行段，至少一条",
+      "dependencies": "总则 → 分条；人物基底 → 关系/阶段；剧情表 → 剧情幕",
+      "weight": "family.default_weight"
+    }
+  },
+  "fill_order": [
+    "output-format",
+    "worldview",
+    "performance-outline",
+    "style-skeleton",
+    "style-interior",
+    "style-intimacy",
+    "style-anti-formula",
+    "numeric-state",
+    "main-character",
+    "location",
+    "plot-act",
+    "npc-roster",
+    "core-npc",
+    "plot-table",
+    "ending-rules",
+    "mechanism",
+    "training",
+    "position",
+    "ending-route"
+  ],
+  "representative_policy": "首个主角、首个地点、第一幕必须为代表稿：先写、先审、先给用户看（M2）或由助手审定（M1）。代表稿未通过前，同类批次不得铺开。",
+  "families": [
+    {
+      "id": "output-format",
+      "label": "输出格式与状态机",
+      "scale": "core",
+      "template_id": "system-format-v4",
+      "category": "L0协议",
+      "when": "总是；任何卡都需要正文、对白、心声、选项与状态块的输出契约。",
+      "count": "1 条；复杂卡可拆『输出格式』与『状态机』两条。",
+      "sections": [
+        "输出块与顺序",
+        "状态机与阶段令牌",
+        "变量回传契约",
+        "显示、隐藏与容错"
+      ],
+      "novel_evidence": [
+        "小说叙述与对白的原始排版（如何区分说话、心想、旁白）",
+        "章节里重复出现的场景切换信号",
+        "任何原作内的信件、日记、告示等特殊文体"
+      ],
+      "must_answer": [
+        "正文里哪些内容用什么标记",
+        "阶段令牌谁产生、何时产生、下一轮怎么消费",
+        "变量由谁写、写到哪、旧消息残留怎么处理",
+        "模型流式断句或缺字段时怎么兜底"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 4,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "worldview",
+      "label": "世界观与故事定位",
+      "scale": "core",
+      "template_id": "worldview-v4",
+      "category": "L1导引",
+      "when": "总是。",
+      "count": "1 条；大世界可拆『格局』与『当前定位』两条。",
+      "sections": [
+        "世界格局与底层规则",
+        "故事脉络与当前定位",
+        "基调、禁区与认知边界"
+      ],
+      "novel_evidence": [
+        "开篇与关键转折对世界规则的直接说明",
+        "人物日常里体现出的社会结构、权力与禁忌",
+        "叙述语气与题材边界（能写什么、不能写什么）"
+      ],
+      "must_answer": [
+        "这个世界靠什么运转、谁有权力",
+        "玩家从哪一段切入、当前局面是什么",
+        "什么行为会立刻打破基调",
+        "哪些信息角色本来就不该知道"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "setting-registry",
+      "label": "学籍、年龄与场域登记",
+      "scale": "core",
+      "template_id": "worldview-v4",
+      "category": "L1导引",
+      "when": "小说有校园、职场、家族等身份与年龄边界，且会卡到剧情或扮演红线时。",
+      "count": "1 条。",
+      "sections": [
+        "人物与年龄表",
+        "身份、年级与所属",
+        "场域边界与出入",
+        "与原作差异登记"
+      ],
+      "novel_evidence": [
+        "原文明确给出的年龄、年级、职务、家庭成员",
+        "场所在哪些章节被进入或禁止进入",
+        "原作前后时间跳跃造成的身份变化"
+      ],
+      "must_answer": [
+        "谁几岁、什么身份、住在哪",
+        "哪些角色/场所在当前时间点不应出现",
+        "卡内原创身份与原作身份怎么区分",
+        "年龄与场域的红线是什么"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "performance-outline",
+      "label": "演出总纲与视角",
+      "scale": "core",
+      "template_id": "performance-v4",
+      "category": "L0协议",
+      "when": "总是。",
+      "count": "1 条；多视角卡可再拆『视角·文风』。",
+      "sections": [
+        "叙事机位与视角所有权",
+        "黑箱边界",
+        "场景节奏与留白"
+      ],
+      "novel_evidence": [
+        "小说的叙事人称与视点切换方式",
+        "章节里的信息差（读者知道、角色不知道）",
+        "场景切换与留白的节奏"
+      ],
+      "must_answer": [
+        "这一轮写谁的目光、谁的行动权",
+        "哪些角色内心不可读",
+        "什么时候停、什么时候推进",
+        "玩家能不能切视角、切了会不会泄底"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "protagonist-agency",
+      "label": "主角言行承接",
+      "scale": "core",
+      "template_id": "performance-v4",
+      "category": "L0协议",
+      "when": "总是；玩家扮演主控时尤其必要。",
+      "count": "1 条。",
+      "sections": [
+        "每轮必写的三拍",
+        "可写、不可写",
+        "心念上限与沉默",
+        "正反例与自检三问"
+      ],
+      "novel_evidence": [
+        "原作主角在对话里的反应方式（回嘴、沉默、逃避、动手）",
+        "她的口头习惯与身体小动作",
+        "她最不愿意被问到什么"
+      ],
+      "must_answer": [
+        "NPC 每轮最低限度要给出什么反应",
+        "哪些事绝不能替玩家做",
+        "玩家沉默时怎么演",
+        "如何避免读心与抢决定"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "style-skeleton",
+      "label": "文风·叙述骨架",
+      "scale": "core",
+      "template_id": "style-v4",
+      "category": "L0协议",
+      "when": "总是。",
+      "count": "1 条。",
+      "sections": [
+        "句法与节奏",
+        "段落与镜头",
+        "叙述距离",
+        "禁用写法"
+      ],
+      "novel_evidence": [
+        "原文的典型段落（长短句比例、对白与旁白配比）",
+        "反复出现的句法结构",
+        "作者用与不用的词"
+      ],
+      "must_answer": [
+        "一句话多长、一段几拍",
+        "镜头贴近谁、离身体多远",
+        "哪些网文腔必须禁",
+        "怎么写出原作的节奏而不是模仿题材"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "style-interior",
+      "label": "文风·内心",
+      "scale": "core",
+      "template_id": "style-v4",
+      "category": "L0协议",
+      "when": "总是；第一人称或强主观旁白时尤其必要。",
+      "count": "1 条。",
+      "sections": [
+        "内心呈现方式",
+        "允许与禁止",
+        "视角差异",
+        "与对白的边界"
+      ],
+      "novel_evidence": [
+        "原文的心理描写段落",
+        "角色自欺与口是心非的写法",
+        "不同角色内心独白的差异"
+      ],
+      "must_answer": [
+        "内心用什么形式出现（贴身旁白/直引）",
+        "能不能替 NPC 写心",
+        "主控内心与 NPC 内心尺度差在哪",
+        "如何避免把内心写成解释说明书"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "style-intimacy",
+      "label": "文风·身体与亲密",
+      "scale": "core",
+      "template_id": "style-v4",
+      "category": "L0协议",
+      "when": "总是；有亲密内容的卡必须写。",
+      "count": "1 条。",
+      "sections": [
+        "身体镜头与部位名",
+        "温度、声音与呼吸",
+        "节奏与停顿",
+        "事后与余韵"
+      ],
+      "novel_evidence": [
+        "原文的亲密或身体描写（若有）",
+        "角色的身体习惯、穿着、伤病与气味",
+        "原作中情感与身体的关联方式"
+      ],
+      "must_answer": [
+        "写到什么粒度、用哪些部位名",
+        "哪些代称或省略禁用",
+        "快感与痛感怎么分开写",
+        "结束后怎么落到关系与状态"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "style-anti-formula",
+      "label": "文风·反八股替代表",
+      "scale": "core",
+      "template_id": "style-v4",
+      "category": "L0协议",
+      "when": "总是；网文腔、AI 腔越重越需要。",
+      "count": "1 条。",
+      "sections": [
+        "禁用整句",
+        "禁用子句与词",
+        "等价替代写法",
+        "自检方式"
+      ],
+      "novel_evidence": [
+        "原文本里真实出现的好句",
+        "本卡最容易滑回的空话（从旧稿和模型常写的句子收集）",
+        "用户明确讨厌的表述"
+      ],
+      "must_answer": [
+        "哪些套话一眼假",
+        "每个套话怎么用具体动作替代",
+        "替代后是否还像原作",
+        "怎么在不增加自检循环的前提下自查"
+      ],
+      "reference": "bundle/rp-pitfalls/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "status-bar",
+      "label": "状态条",
+      "scale": "core",
+      "template_id": "status-task-v4",
+      "category": "机制",
+      "when": "有数值、进度或面板显示时；没有就不立。",
+      "count": "1 条。",
+      "sections": [
+        "显示字段",
+        "格式与兜底",
+        "更新时机"
+      ],
+      "novel_evidence": [
+        "小说里可量化的变化（时间、金钱、伤势、关系、声望）",
+        "原作本来就有的计数或等级"
+      ],
+      "must_answer": [
+        "这一轮显示哪几项",
+        "缺字段怎么显示",
+        "非标准格式怎么退回纯文本",
+        "状态条与正文是否重复"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 1,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "task-contract",
+      "label": "任务派发契约",
+      "scale": "sandbox",
+      "template_id": "status-task-v4",
+      "category": "机制",
+      "when": "有任务、抽签、派单、积分玩法时。",
+      "count": "1 条。",
+      "sections": [
+        "任务槽位",
+        "难度与类别",
+        "提交格式",
+        "完成判据与回执"
+      ],
+      "novel_evidence": [
+        "原作里的委托、比赛、作业、惩罚或交易"
+      ],
+      "must_answer": [
+        "任务怎么生成、谁派发",
+        "什么算完成",
+        "失败与放弃怎么处理",
+        "奖励如何进入经济系统"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "numeric-state",
+      "label": "数值与进度",
+      "scale": "core",
+      "template_id": "numeric-state-v4",
+      "category": "机制",
+      "when": "有好感、堕落、快感、理智、体力等持续状态时。",
+      "count": "1 条。",
+      "sections": [
+        "变量表与范围",
+        "增量、衰减与抑制",
+        "阈值与可观察变化",
+        "写入权"
+      ],
+      "novel_evidence": [
+        "原作的阶段感（关系前后、心态前后）",
+        "可观察的行为变化",
+        "时间跨度与恢复速度"
+      ],
+      "must_answer": [
+        "每个变量代表什么",
+        "什么事件加、加多少、封顶多少",
+        "阈值到了正文会怎样",
+        "旧状态会不会被新条目覆盖"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "system_top / constant"
+    },
+    {
+      "id": "opening-index",
+      "label": "开局总表",
+      "scale": "core",
+      "template_id": "guide-v4",
+      "category": "L1导引",
+      "when": "有多个开局身份或时间点时。",
+      "count": "1 条。",
+      "sections": [
+        "可选身份/时间点",
+        "各局第一句",
+        "交接字段",
+        "禁用信息"
+      ],
+      "novel_evidence": [
+        "小说适合切入的章节点",
+        "不同角色的信息差",
+        "每个切入点的第一现场"
+      ],
+      "must_answer": [
+        "玩家能选谁、从哪开始",
+        "每局已知/未知什么",
+        "开场写哪些变量与角色",
+        "怎样不把后文剧透进开局"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "plot-table",
+      "label": "剧情事件与阶段总表",
+      "scale": "core",
+      "template_id": "guide-v4",
+      "category": "L1导引",
+      "when": "有阶段式主线或多幕剧情时。",
+      "count": "1 条。",
+      "sections": [
+        "阶段号与名称",
+        "触发与退出",
+        "一句话梗概",
+        "完成标志与交班"
+      ],
+      "novel_evidence": [
+        "章节/卷的自然分界",
+        "不可逆事件",
+        "角色在每阶段的目标变化"
+      ],
+      "must_answer": [
+        "每幕从哪到哪",
+        "AI 怎么知道进入下一幕",
+        "上一幕遗留什么",
+        "终幕停在哪"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "ending-rules",
+      "label": "结局判定总则",
+      "scale": "core",
+      "template_id": "route-v4",
+      "category": "路线",
+      "when": "有分支、路线或多结局时。",
+      "count": "1 条总则 + 每线 1 条 ending-route。",
+      "sections": [
+        "判定字段与优先级",
+        "候选与坐实",
+        "结局期的输出",
+        "与路线的关系"
+      ],
+      "novel_evidence": [
+        "原作的结局走向与伏笔",
+        "关键选择点",
+        "角色最终状态的依据"
+      ],
+      "must_answer": [
+        "什么数值/事实进入候选",
+        "谁最终坐实",
+        "结局期还写不写日常",
+        "不同结局的不可逆事实是什么"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "location-roster",
+      "label": "地点总则",
+      "scale": "core",
+      "template_id": "guide-v4",
+      "category": "L1导引",
+      "when": "具体地点超过 3 个时。",
+      "count": "1 条。",
+      "sections": [
+        "地点类型与层级",
+        "子条目索引",
+        "出入规则",
+        "视觉顺序"
+      ],
+      "novel_evidence": [
+        "小说出现过的场所清单",
+        "场所之间的动线",
+        "哪些场所只被提到、哪些真正发生事件"
+      ],
+      "must_answer": [
+        "这张卡有哪些可去的地方",
+        "怎么去、什么时间能去",
+        "哪些只作背景不立条",
+        "地点键怎么不互相扇出"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "npc-roster",
+      "label": "NPC 总则与名册",
+      "scale": "core",
+      "template_id": "group-profile-v4",
+      "category": "人物",
+      "when": "有名有姓或反复出场的 NPC 超过 5 人时。",
+      "count": "1 条总则；重要 NPC 另立 core-npc。",
+      "sections": [
+        "群体构成与层级",
+        "共同语言与规矩",
+        "个体档案索引",
+        "群像场面写法"
+      ],
+      "novel_evidence": [
+        "NPC 名单与各自与主角的交集",
+        "集体出场的场景",
+        "内部等级与派系"
+      ],
+      "must_answer": [
+        "谁在场、谁只是被提到",
+        "这群人怎么集体行动",
+        "谁有独立档案、谁只在群像里",
+        "名字键会不会互相误拉"
+      ],
+      "reference": "bundle/char-mask/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "route-default",
+      "label": "默认路线",
+      "scale": "core",
+      "template_id": "route-v4",
+      "category": "路线",
+      "when": "总是；没有分支时它就是唯一主线。",
+      "count": "1 条。",
+      "sections": [
+        "路线定位与入口",
+        "维持条件",
+        "本线专属场面",
+        "与结局的接口"
+      ],
+      "novel_evidence": [
+        "原作主线的默认走向",
+        "主角不作选择时事情会怎样发展"
+      ],
+      "must_answer": [
+        "不理任何分支时卡怎么走",
+        "哪些事件必然发生",
+        "何时允许玩家跳出",
+        "默认线与结局如何对齐"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "route-branch",
+      "label": "分支路线",
+      "scale": "sandbox",
+      "template_id": "route-v4",
+      "category": "路线",
+      "when": "有多条关系/堕落/统治/旁观线时；按实际线数。",
+      "count": "1 条 / 线。",
+      "sections": [
+        "路线定位与入口",
+        "维持条件",
+        "本线专属场面",
+        "与结局的接口"
+      ],
+      "novel_evidence": [
+        "原作里不同的关系走向或角色选择",
+        "每条线的关键场面"
+      ],
+      "must_answer": [
+        "玩家怎么进入这条线",
+        "什么会让她离开",
+        "这条线独有什么场面",
+        "对应哪个结局"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char / constant"
+    },
+    {
+      "id": "main-character",
+      "label": "主角档案",
+      "scale": "core",
+      "template_id": "char-mask-v4",
+      "category": "人物",
+      "when": "总是；每位主角一条，不分主配压短。",
+      "count": "1 条 / 主角。",
+      "sections": [
+        "核心三要素与核心反差",
+        "【外貌与随身物】",
+        "【身份与经历】",
+        "【面具机制】",
+        "【深层动力】",
+        "【压力应对与转向 · 认清自己后的结局态】",
+        "【关系发展与专属互动】",
+        "【语言指纹总表】"
+      ],
+      "novel_evidence": [
+        "每一次出场与关键台词原句",
+        "他人对她的评价、误判与隐瞒",
+        "关键事件前后的变化",
+        "外貌、习惯、随身物、家庭与过去的直接描写"
+      ],
+      "must_answer": [
+        "她想要什么、怕什么、演法红线",
+        "她在不同人面前戴哪副面具、何时换",
+        "压力下她怎么应对、认清后走向哪",
+        "她说话跟别人哪里不一样"
+      ],
+      "reference": "bundle/char-mask/SKILL.md",
+      "default_weight": 8,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "core-npc",
+      "label": "核心 NPC 档案",
+      "scale": "sandbox",
+      "template_id": "char-mask-v4",
+      "category": "人物",
+      "when": "与主角长期同场、有独立戏份的角色；一人一条。",
+      "count": "1 条 / 角色。",
+      "sections": [
+        "核心三要素与核心反差",
+        "【外貌与随身物】",
+        "【身份与经历】",
+        "【面具机制】",
+        "【深层动力】",
+        "【压力应对与转向】",
+        "【关系发展与专属互动】",
+        "【语言指纹总表】"
+      ],
+      "novel_evidence": [
+        "她与主角的交集场景",
+        "她自己的独立场景",
+        "她在关系网中的位置",
+        "原作给她的原句"
+      ],
+      "must_answer": [
+        "她想要什么、跟主角冲突在哪",
+        "她戴哪几副面具",
+        "她怎么称呼不同人",
+        "她进不进结局"
+      ],
+      "reference": "bundle/char-mask/SKILL.md",
+      "default_weight": 6,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "family-npc",
+      "label": "家人档案",
+      "scale": "sandbox",
+      "template_id": "char-mask-v4",
+      "category": "人物",
+      "when": "小说写到家系、家人规训或家庭资源时。",
+      "count": "1 条 / 重要家人；其余并成群像。",
+      "sections": [
+        "核心三要素与核心反差",
+        "【外貌与随身物】",
+        "【身份与经历】",
+        "【面具机制】",
+        "【深层动力】",
+        "【压力应对与转向】",
+        "【关系发展与专属互动】",
+        "【语言指纹总表】"
+      ],
+      "novel_evidence": [
+        "家庭场景与对话原句",
+        "对主角的规训、偏心、资源与伤害",
+        "家人之间的关系"
+      ],
+      "must_answer": [
+        "这个人怎么影响主角",
+        "她的爱与伤害在哪一体",
+        "她怎么说话",
+        "主角在她面前是哪个人"
+      ],
+      "reference": "bundle/char-mask/SKILL.md",
+      "default_weight": 5,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "group-profile",
+      "label": "群像与班级",
+      "scale": "sandbox",
+      "template_id": "group-profile-v4",
+      "category": "人物",
+      "when": "角色超过 8 人，或存在班级、组织、应援团等群体时。",
+      "count": "1 条 / 群体；个体另立档案。",
+      "sections": [
+        "群体构成与层级",
+        "共同语言与规矩",
+        "个体档案索引",
+        "群像场面写法"
+      ],
+      "novel_evidence": [
+        "集体出场的场景",
+        "群体内部等级与派系",
+        "共同口癖与制服/称谓"
+      ],
+      "must_answer": [
+        "这群人怎么集体行动",
+        "谁说话有分量",
+        "个体在群像里怎么区分",
+        "群体与主角的关系"
+      ],
+      "reference": "bundle/char-mask/SKILL.md",
+      "default_weight": 4,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "relationship-group",
+      "label": "关系组（三人以上）",
+      "scale": "sandbox",
+      "template_id": "relationship-pair-v4",
+      "category": "关系",
+      "when": "存在三人同盟、家庭、派系等稳定组合时。",
+      "count": "1 条 / 有实际戏的组合。",
+      "sections": [
+        "共同经历与眼前张力",
+        "同场时各自的站位与动作",
+        "知情差异与关系变化依据"
+      ],
+      "novel_evidence": [
+        "三人以上同场的场景",
+        "谁跟谁更近、谁被瞒着",
+        "同盟的形成事件"
+      ],
+      "must_answer": [
+        "这组人为什么绑在一起",
+        "各自的位置与私心",
+        "同场时谁先动",
+        "关系会怎么裂"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "relationship-pair",
+      "label": "关系对",
+      "scale": "sandbox",
+      "template_id": "relationship-pair-v4",
+      "category": "关系",
+      "when": "两两关系有实际对戏内容时；不机械生成所有组合。",
+      "count": "1 条 / 真实有戏的一对。",
+      "sections": [
+        "共同经历与眼前张力",
+        "同场时各自的动作与话语",
+        "知情差异和关系变化依据"
+      ],
+      "novel_evidence": [
+        "两人单独同场的原文",
+        "互相评价与称呼",
+        "关系转折事件"
+      ],
+      "must_answer": [
+        "这两人单独在一起会怎样",
+        "谁掌握更多信息",
+        "关系会往哪变",
+        "跟群像里的表现差在哪"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "location",
+      "label": "具体地点",
+      "scale": "sandbox",
+      "template_id": "location-detail-v4",
+      "category": "L4地点",
+      "when": "每个可反复进入、会发生事件的具体地点一条。",
+      "count": "1 条 / 地点；只被提到一次的场所并入上级或总则。",
+      "sections": [
+        "物理格局与出入条件",
+        "五感与时段变化",
+        "陈设与风物落点",
+        "在场人物与正在做的事",
+        "日常与事件",
+        "物件、线索与可交互后果"
+      ],
+      "novel_evidence": [
+        "原文的空间描写与动线",
+        "在此发生的场景与对话",
+        "常驻人物、陈设、气味、声音",
+        "不同时段/天气的差异"
+      ],
+      "must_answer": [
+        "这地方长什么样、怎么进",
+        "什么时间谁在这",
+        "玩家能碰什么、碰了会怎样",
+        "日常与异常各有什么可演的事"
+      ],
+      "reference": "bundle/char-scene/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "event-pool",
+      "label": "事件池",
+      "scale": "optional",
+      "template_id": "event-pool-v4",
+      "category": "事件池",
+      "when": "同一地点要挂大批随机事件、塞进地点条目会撑爆时才单独开。",
+      "count": "1 条 / 高压地点。",
+      "sections": [
+        "日常",
+        "摩擦",
+        "冲突",
+        "恶性"
+      ],
+      "novel_evidence": [
+        "原作里该地点的多起事件",
+        "事件之间的因果"
+      ],
+      "must_answer": [
+        "四档各有哪些事件",
+        "事件如何起手、怎么收尾",
+        "会不会与主线冲突",
+        "玩家介入改变什么"
+      ],
+      "reference": "bundle/char-scene/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "at_depth / depth 2"
+    },
+    {
+      "id": "plot-act",
+      "label": "剧情幕",
+      "scale": "core",
+      "template_id": "plot-act-v4",
+      "category": "剧情",
+      "when": "有阶段式主线时；每幕一条。",
+      "count": "1 条 / 幕。",
+      "sections": [
+        "起 · 初始局势与多入口",
+        "承 · 递进节拍与默认走向",
+        "转 · 外部碰撞与证据",
+        "合 · 不可逆事实",
+        "原文片段与场景细节",
+        "下幕接口"
+      ],
+      "novel_evidence": [
+        "对应章节的原文片段",
+        "这一幕谁在场、发生了什么",
+        "不可逆的选择与后果",
+        "下一幕的接口"
+      ],
+      "must_answer": [
+        "这幕从哪开始、到哪结束",
+        "默认走向是什么",
+        "玩家不介入会怎样",
+        "这幕结束后什么不可逆"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 4,
+      "position_hint": "at_depth / depth 1"
+    },
+    {
+      "id": "protocol-contract",
+      "label": "协议与契约",
+      "scale": "sandbox",
+      "template_id": "protocol-contract-v4",
+      "category": "协议",
+      "when": "卡内存在明确的契约、主从、规则关系时。",
+      "count": "1 条总纲 + 1 条惩罚分级；不必拆细。",
+      "sections": [
+        "契约总纲与权利义务",
+        "各方态度与例外",
+        "违规认定",
+        "惩罚分级与连锁"
+      ],
+      "novel_evidence": [
+        "原作里的契约、交易、主从或规矩",
+        "谁被迫接受、谁从中获益",
+        "违反后的实际后果"
+      ],
+      "must_answer": [
+        "契约约束谁、保护谁",
+        "谁能拒绝、拒绝会怎样",
+        "什么算违规",
+        "惩罚如何分级"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "mechanism",
+      "label": "机制与系统",
+      "scale": "sandbox",
+      "template_id": "mechanism-v4",
+      "category": "机制",
+      "when": "存在系统、终端、后台、可见度、上传等机制时；每个机制一条。",
+      "count": "1 条 / 机制。",
+      "sections": [
+        "机制是什么与谁在用",
+        "运作流程",
+        "数据面与后台",
+        "玩家可见面",
+        "代价、失效与反制"
+      ],
+      "novel_evidence": [
+        "系统第一次出现的原文",
+        "规则说明与使用场景",
+        "使用代价与失败",
+        "角色对它的态度"
+      ],
+      "must_answer": [
+        "谁在操作、谁被操作",
+        "角色能看到什么",
+        "后台有什么不给她看",
+        "滥用会怎样"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "currency-shop",
+      "label": "积分与商城",
+      "scale": "optional",
+      "template_id": "mechanism-v4",
+      "category": "机制",
+      "when": "有积分、商城、兑换、交易或资源管理时才立；纯剧情、纯调教、纯日常卡不需要，也不为它硬造经济系统。",
+      "count": "需要时 1 条经济总纲 + 1 条道具目录；不需要就整族不启用。",
+      "sections": [
+        "产出与消耗",
+        "价格与等级",
+        "真相与暗价",
+        "通胀与失效"
+      ],
+      "novel_evidence": [
+        "原作里的钱、报酬、交易、资源",
+        "角色的经济地位",
+        "什么东西有钱也买不到"
+      ],
+      "must_answer": [
+        "分数从哪来、到哪去",
+        "各档商品价格",
+        "商城有没有假货/黑市",
+        "积分会不会通胀"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "prop-library",
+      "label": "道具与着装",
+      "scale": "sandbox",
+      "template_id": "concept-v4",
+      "category": "概念",
+      "when": "有反复使用的道具、玩具、服装或器械体系时。",
+      "count": "1 条 / 大类；不逐件碎条。",
+      "sections": [
+        "是什么与谁在用",
+        "怎么运作",
+        "代价与限制",
+        "与现有事物的关系"
+      ],
+      "novel_evidence": [
+        "原作出现的物件与用途",
+        "谁持有、谁怕它",
+        "服装与身份的对应"
+      ],
+      "must_answer": [
+        "这东西怎么用、谁用",
+        "效果与代价",
+        "哪些只是收藏、哪些真进剧情",
+        "与人物档案怎么互指"
+      ],
+      "reference": "bundle/rp-worldbook/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "side-line",
+      "label": "支线与暗线",
+      "scale": "sandbox",
+      "template_id": "side-line-v4",
+      "category": "支线",
+      "when": "有可独立推进的支线、暗线、调查线时；每条一条。",
+      "count": "1 条 / 支线。",
+      "sections": [
+        "入口与前置",
+        "当前状态",
+        "情报来源与分级释放",
+        "收束与保留事实"
+      ],
+      "novel_evidence": [
+        "原作埋下的伏笔与调查过程",
+        "谁知道什么、怎么知道",
+        "支线的结局或悬置处"
+      ],
+      "must_answer": [
+        "玩家怎么进入",
+        "当前进行到哪",
+        "情报从哪些渠道来",
+        "收束后留下什么"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 3,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "opening-scene",
+      "label": "开局正文",
+      "scale": "core",
+      "template_id": "opening-v4",
+      "category": "L1导引",
+      "when": "每个可选开局身份/时间点一条；至少一条。",
+      "count": "1 条 / 开局。",
+      "sections": [
+        "开场画面与第一句",
+        "玩家入口选项",
+        "首轮必须交代的事实",
+        "续写指令接口"
+      ],
+      "novel_evidence": [
+        "对应章节的第一现场",
+        "角色的第一句原话或第一个动作",
+        "开局时已知与未知的信息"
+      ],
+      "must_answer": [
+        "第一句是什么",
+        "玩家此刻是谁、在哪、面对什么",
+        "选项各代表什么立场",
+        "怎么接上世界书与阶段令牌"
+      ],
+      "reference": "bundle/char-scene/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "after_char"
+    },
+    {
+      "id": "training",
+      "label": "训练科目",
+      "scale": "mature",
+      "template_id": "training-v4",
+      "category": "训练",
+      "when": "用户要求 NSFW/调教尺度时；每个科目一条。",
+      "count": "1 条 / 科目；按卡的取向裁剪。",
+      "sections": [
+        "科目目的与前提",
+        "手法分解",
+        "分级标准",
+        "人物反应与语言",
+        "结束与记录"
+      ],
+      "novel_evidence": [
+        "原作的亲密/支配场景（若有）",
+        "角色的身体反应与语言习惯",
+        "关系里的权力差"
+      ],
+      "must_answer": [
+        "这个科目练什么",
+        "手法一步步怎么做",
+        "分级看什么可观察表现",
+        "结束后怎么处理"
+      ],
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "at_depth / depth 3"
+    },
+    {
+      "id": "discipline",
+      "label": "调教主题",
+      "scale": "mature",
+      "template_id": "training-v4",
+      "category": "调教",
+      "when": "用户要求调教尺度时；每个主题一条。",
+      "count": "1 条 / 主题。",
+      "sections": [
+        "前提与动因",
+        "手法与器具",
+        "分级与停手条件",
+        "人物反应与后续"
+      ],
+      "novel_evidence": [
+        "原作的支配/服从场面",
+        "角色的雷点与愿望",
+        "每人的不同反应"
+      ],
+      "must_answer": [
+        "谁对谁、为什么",
+        "具体怎么做",
+        "什么算过度、怎么停",
+        "事后关系怎么变"
+      ],
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "at_depth / depth 3"
+    },
+    {
+      "id": "specialty",
+      "label": "特化场面",
+      "scale": "mature",
+      "template_id": "specialty-v4",
+      "category": "特化",
+      "when": "用户选定专项玩法时；每个能独立成场的项目一条。",
+      "count": "1 条 / 项目。",
+      "sections": [
+        "前提与人物动因",
+        "场合、物件与起手",
+        "过程中的人物动作和话语",
+        "结束条件与事后变化"
+      ],
+      "novel_evidence": [
+        "原作对应的场面或偏好",
+        "角色的动因与抗拒",
+        "可用场合与道具"
+      ],
+      "must_answer": [
+        "这个玩法为什么发生",
+        "怎么起手",
+        "写到什么细节",
+        "怎么结束"
+      ],
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "at_depth / depth 3"
+    },
+    {
+      "id": "position",
+      "label": "体位谱系",
+      "scale": "mature",
+      "template_id": "position-v4",
+      "category": "体位",
+      "when": "用户要求 NSFW 尺度时；按朝向/动作归并，不逐姿势碎条。",
+      "count": "约 8~15 条，覆盖主要谱系。",
+      "sections": [
+        "适用人物与前提",
+        "身体位置与支撑",
+        "动作分解与节奏",
+        "感官落点与话语",
+        "转换与收束"
+      ],
+      "novel_evidence": [
+        "原作的身体描写（若有）",
+        "角色的体型差、伤病、穿着",
+        "场景里的家具与空间限制"
+      ],
+      "must_answer": [
+        "谁在哪、怎么支撑",
+        "动作怎么分解",
+        "每个人反应差在哪",
+        "怎么换位、怎么收"
+      ],
+      "reference": "bundle/char-nsfw/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "at_depth / depth 3"
+    },
+    {
+      "id": "activity",
+      "label": "活动",
+      "scale": "sandbox",
+      "template_id": "activity-v4",
+      "category": "活动",
+      "when": "小说有校园祭、比赛、旅行、节日、集会等活动时；每个一条。",
+      "count": "1 条 / 活动。",
+      "sections": [
+        "时间、地点与规模",
+        "参与规则",
+        "可玩场面与分支",
+        "与主线的接口"
+      ],
+      "novel_evidence": [
+        "原作的活动描写与发生章节",
+        "谁参与、谁缺席",
+        "活动改变的关系或信息"
+      ],
+      "must_answer": [
+        "什么时候办、在哪",
+        "谁能进、要做什么",
+        "玩家有哪几种玩法",
+        "活动结束后留下什么"
+      ],
+      "reference": "bundle/char-scene/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "ending-route",
+      "label": "结局线路",
+      "scale": "optional",
+      "template_id": "route-v4",
+      "category": "结局",
+      "when": "每个结局一条；没有多结局就不写。",
+      "count": "1 条 / 结局。",
+      "sections": [
+        "进入条件",
+        "结局现场",
+        "不可逆事实",
+        "余韵与后日谈"
+      ],
+      "novel_evidence": [
+        "原作的结局与收束意象",
+        "通向该结局的关键选择",
+        "角色最终状态的依据"
+      ],
+      "must_answer": [
+        "什么条件坐实",
+        "最后一幕演什么",
+        "什么不可逆",
+        "后日谈写到哪"
+      ],
+      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "default_weight": 2,
+      "position_hint": "before_char"
+    },
+    {
+      "id": "visual-prompt",
+      "label": "生图提示词",
+      "scale": "optional",
+      "template_id": "visual-prompt-v4",
+      "category": "视觉",
+      "when": "用户要求立绘、CG 或生图时。",
+      "count": "1 条 / 卡；内部按角色分节。",
+      "sections": [
+        "视觉来源",
+        "固定外貌锚点",
+        "差分与镜头",
+        "生图服务参数"
+      ],
+      "novel_evidence": [
+        "原文的外貌、服装、随身物描写",
+        "已有立绘或图像",
+        "不同场景的着装变化"
+      ],
+      "must_answer": [
+        "每个角色固定长什么样",
+        "差分改哪几项",
+        "什么镜头常用",
+        "用哪个服务、什么参数"
+      ],
+      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "default_weight": 1,
+      "position_hint": "before_char"
+    }
+  ]
+}

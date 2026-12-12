@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""共享的纯汉字词法计数；剔除可解释结构，不构成事实或语义质量证明。
+
+分母始终为启用条目原始 content 的纯汉字。代码、模板、显式纯协议
+小节和精确重复段按顺序独立记账；不因正文含“规则”等词就删句。
+"""
+from collections import Counter
+import re
+
+# CJK 统一汉字（含扩展及兼容区）；不计假名、标点、数字和拉丁字符。
+HAN = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufa6d\ufa70-\ufad9"
+    r"\U00020000-\U0002a6df\U0002a700-\U0002b73f\U0002b740-\U0002b81f"
+    r"\U0002b820-\U0002ceaf\U0002ceb0-\U0002ebef\U0002ebf0-\U0002ee5f"
+    r"\U0002f800-\U0002fa1f\U00030000-\U0003134f\U00031350-\U000323af]"
+)
+CODE_BLOCK = re.compile(
+    r"^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?(?:^[ \t]*\1[ \t]*$|\Z)|"
+    r"<(script|style|pre|html)\b[^>]*>[\s\S]*?(?:</\2\s*>|$)|"
+    r"<!--[\s\S]*?(?:-->|$)", re.I | re.M,
+)
+TEMPLATE_BLOCK = re.compile(
+    r"<template\b[^>]*>[\s\S]*?(?:</template\s*>|$)|"
+    r"\{\{random::[\s\S]*?\}\}|"
+    r"^[ \t]*(?:\*\*)?(?:options|basic|random|vibe|scene|tone|intensity|"
+    r"eroticism\w*)\s*(?:\*\*)?[:：][^\r\n]*", re.I | re.M,
+)
+TITLE = re.compile(r"^[ \t]*(?:#{1,6}[ \t]+([^\r\n]+)|【([^】\r\n]+)】)", re.M)
+PURE_PROTOCOL_TITLE = re.compile(
+    r"^(?:纯协议(?:小节)?|扮演协议|写作(?:协议|规则|提示|要求)|作者说明|使用说明|"
+    r"输出(?:协议|规范|格式)|演出规范|触发(?:条件|规则|样例)|检查清单|核对清单|"
+    r"免责声明|模板(?:填充|说明))(?=$|[：:（(·｜|])"
+)
+METRIC_NOTE = "词法指标：仅统计结构剔除与精确去重，不构成事实、可演性或语义质量证明"
+
+
+def han_count(text):
+    return len(HAN.findall(text or ""))
+
+
+def _paragraphs_and_exclusions(text):
+    excluded = Counter()
+
+    def remove(reason):
+        def substitute(match):
+            excluded[reason] += han_count(match.group(0))
+            return "\n\n"
+        return substitute
+
+    cleaned = CODE_BLOCK.sub(remove("代码块"), text or "")
+    cleaned = TEMPLATE_BLOCK.sub(remove("模板块"), cleaned)
+    # 纯协议只按显式标题判断，普通世界机制的“规则”标题与正文保留。
+    sections, start, protocol, protocol_level = [], 0, False, 0
+    for match in TITLE.finditer(cleaned):
+        segment = cleaned[start:match.start()]
+        if protocol:
+            excluded["显式纯协议小节"] += han_count(segment)
+        else:
+            sections.append(segment)
+        title = (match.group(1) or match.group(2)).strip()
+        level = len(match.group(0).lstrip().split()[0]) if match.group(1) else 1
+        if not protocol or level <= protocol_level:
+            protocol = bool(PURE_PROTOCOL_TITLE.search(title))
+            protocol_level = level if protocol else 0
+        start = match.start()
+    segment = cleaned[start:]
+    if protocol:
+        excluded["显式纯协议小节"] += han_count(segment)
+    else:
+        sections.append(segment)
+    paras = []
+    for section in sections:
+        for paragraph in re.split(r"\r?\n[ \t]*\r?\n", section):
+            normalized = re.sub(r"\s+", "", paragraph)
+            if normalized:
+                paras.append(normalized)
+    return paras, excluded
+
+
+def prose_paragraphs(text):
+    """产出剔除结构后的段落，空白归一化；重复段留给汇总层记账。"""
+    yield from _paragraphs_and_exclusions(text)[0]
+
+
+def effective_han(text):
+    return sum(han_count(p) for p in set(prose_paragraphs(text)))
+
+
+def is_enabled(entry):
+    return entry.get("enabled") is not False and entry.get("disable") is not True and entry.get("disabled") is not True
+
+
+def entry_category(entry):
+    """显式 category 优先；旧卡只按明确标题类别回退，不按正文猜测。"""
+    category = entry.get("category") or (entry.get("extensions") or {}).get("category")
+    if category:
+        return category
+    name = entry.get("comment") or entry.get("name") or ""
+    for prefix, category in (("L0", "L0协议"), ("L1b", "L1b补丁"), ("L1", "L1导引")):
+        if name.startswith(prefix):
+            return category
+    for marker, category in (("剧情", "剧情"), ("事件", "事件池"), ("关系总览", "关系总览"),
+                             ("关系", "关系"), ("人物", "人物"), ("特化", "特化"), ("概念", "概念")):
+        if f"[{marker}]" in name:
+            return category
+    for category in ("L2地点", "L3地点", "L4地点"):
+        if name.startswith(category[:2]):
+            return category
+    for category in ("人物", "剧情", "场景", "面具", "关系", "支线", "种族", "体位", "特化", "重演", "核心", "文风", "感受"):
+        if name.startswith(category + "·"):
+            return category
+    return "通用"
+
+
+def summarize_entries(entries):
+    """默认口径汇总，精确段在全书内仅计一次；剔除项互不重叠。"""
+    if isinstance(entries, dict):
+        entries = entries.values()
+    seen, exclusions, rows = set(), Counter(), []
+    total_raw = total_effective = constant_han = 0
+    for entry in entries:
+        if not is_enabled(entry):
+            continue
+        text = entry.get("content") or ""
+        raw = han_count(text)
+        paragraphs, removed = _paragraphs_and_exclusions(text)
+        good = 0
+        for paragraph in paragraphs:
+            count = han_count(paragraph)
+            if paragraph in seen:
+                removed["精确重复段"] += count
+            else:
+                seen.add(paragraph)
+                good += count
+        exclusions.update(removed)
+        total_raw += raw
+        total_effective += good
+        if entry.get("constant"):
+            constant_han += raw
+        rows.append({
+            "name": entry.get("comment") or entry.get("name") or "(未命名)",
+            "category": entry_category(entry), "raw_han": raw,
+            "effective_han": good, "constant": bool(entry.get("constant")),
+            "exclusions": dict(removed),
+        })
+    return {
+        "total_raw_han": total_raw, "total_effective_han": total_effective,
+        "effective_ratio": total_effective / total_raw if total_raw else 1.0,
+        "constant_han": constant_han, "enabled_entries": len(rows),
+        "constant_entries": sum(row["constant"] for row in rows),
+        "exclusions": dict(exclusions), "rows": rows, "metric_note": METRIC_NOTE,
+    }

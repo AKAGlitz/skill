@@ -1,0 +1,52 @@
+{
+  "card_name": "门禁说明示例卡",
+  "preset": "standard",
+  "target_total_chars": 4000,
+  "tolerance_ratio": 0.05,
+  "chunk_chars": 2000,
+  "sources": [
+    {
+      "id": "standard_reference",
+      "path": "card_standard.example.json"
+    }
+  ],
+  "entries": [
+    {
+      "id": "010_budget_sample",
+      "comment": "[概念]预算核对样条",
+      "category": "概念",
+      "template_id": "concept-v4",
+      "scenario": "档案管理员接到人物档案和地点条目，逐条指出它们各自的最低有效字数，交还写作者扩写。",
+      "must_facts": [
+        "人物档案最低有效字数为3000。",
+        "L2、L3、L4地点最低有效字数分别为800、1000、1200。"
+      ],
+      "source_refs": [
+        { "source_id": "standard_reference", "start_line": 12, "end_line": 25 }
+      ],
+      "dependencies": [],
+      "weight": 1,
+      "min_chars": 300,
+      "target_chars": 2000,
+      "representative": true
+    },
+    {
+      "id": "020_scene_budget",
+      "comment": "[概念]场景条目核对",
+      "category": "概念",
+      "template_id": "concept-v4",
+      "scenario": "写作者向档案管理员提交剧情和关系条目，管理员核对最低字数后说明哪里还要扩写，并约定重新提交。",
+      "must_facts": [
+        "剧情条目的最低有效字数为1500。",
+        "关系条目的最低有效字数为200。"
+      ],
+      "source_refs": [
+        { "source_id": "standard_reference", "start_line": 19, "end_line": 25 }
+      ],
+      "dependencies": ["010_budget_sample"],
+      "weight": 1,
+      "target_chars": 2000,
+      "representative": false
+    }
+  ]
+}
