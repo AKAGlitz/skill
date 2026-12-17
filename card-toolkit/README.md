@@ -12,7 +12,7 @@
    - 全量交错审计：父级地点 keys 可选包含子级 key 联动背景，子级 keys 不包含父级 key、关系总览零单人名键防扇出检查、专名上层供给提醒、有效内容 ≥80%、单轮触发量 110,000 硬拒绝线（常驻按需求弹性配置）；
    - 打包构建：门禁全绿才输出 `chara_card_v2` JSON，覆盖前自动时间戳备份。
    - 关键词深度查验：三条触发通路（UI / 人 / AI）、机制五问、六种失败对照、逐条可达性账本（`bundle/rph-keyword-review/scripts/reachability_audit.py`），已接入 G3 全量阶段。
-3. **内置通用「贴身旁白代叙」文风世界书（`templates/通用文风世界书_贴身旁白代叙_v1.0.json`）**：可直接导入 RP-Hub / SillyTavern 使用。
+3. **内置通用「镜头与心声」文风世界书 v1.3（`templates/通用文风世界书_镜头与心声_v1.3.json`）**：主控视角与无符号心声、心声六法、施受分工与力量压制、对白咬合与多视角借位、玩家言行代理权限，共 6 条；可直接导入 RP-Hub / SillyTavern 使用。
 4. **23 个去重对齐的精锐专项（`bundle/`）**：详见 `INDEX.md`；唯一总流程详见 `WORKFLOW.md`。
 5. **纯标准库实用工具**：STA1N 生图上传（`scripts/sta1n_image.py`）、角色卡 JSON ⇄ PNG 双 tEXt 块互转回读（`scripts/pack_card_png.py`）、80% 有效内容检测（`scripts/verify_effective_content.py`）、静态与正则审计（`scripts/pipeline/*`、`scripts/flow/*`）。
 
