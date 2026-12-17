@@ -19,10 +19,12 @@
 | G1 模板/条目/字数 | `references/workflow/08-template-routing.md`、`templates/entry_recipes.json` | `rp-worldbook-position/SKILL.md`、`references/workflow/10-maid-mother-sample.md` |
 | G1 人物条目 | `char-mask/SKILL.md` | `char-narrative-arc/SKILL.md`、`char-scene/SKILL.md` |
 | G1 剧情/机制条目 | `char-narrative-arc/SKILL.md` | `rph-card-architecture/references/12-integrated-patterns.md` |
-| G1 关键词 | `rph-keyword-review/SKILL.md` | `references/05-关键词错题集.md` |
+| G1 关键词 | `rph-keyword-review/SKILL.md` | `references/05-关键词错题集.md`、`references/09-可达性深度审核.md` |
 | G2 写/审稿 | `char-anti-drift/SKILL.md`、`rp-card-mechanics/SKILL.md` | `rp-pitfalls/SKILL.md`（按症状翻） |
 | G4 UI/正则/装配 | `rp-regex/SKILL.md`、`rp-ui/SKILL.md` | `rph-ui-style/SKILL.md`、`rph-version-contract/SKILL.md` |
 | G5 交付 | `rph-release-gate/SKILL.md`、`references/workflow/11-host-validation.md` | `rph-toolchain/SKILL.md` |
+| 全程 · AI 裁决 | `references/workflow/16-acceptance-gates.md`（策划/检查/判断/验收四角色、四档裁决、G-1–G6 门径） | `templates/acceptance_verdict.example.json` |
+| 全程 · 开场白/UI 改造 | `references/workflow/17-opening-and-ui-conversion.md`（模板提取、资源映射、无上下文改造、验收脚本） | `components/opening/` |
 
 遇到不触发、误触发、写了不生效，先停在这张表里找对应专项，不要凭感觉改。[入口缺项表](references/workflow/03-一次性入口问卷.md)只用于找缺项，不能把十四问整块当作每次必填。
 
@@ -33,7 +35,7 @@
 3. 形成**素材覆盖表**：每卷/幕/任务的出场人物、地点、事件、能力、后果、原句出处，以及已写/待写/待深修/待查。事实账本防写错，覆盖表防漏写。
 4. 原作事实、明确卡内原创、尚待核实分开登记。素材不支持的具体经历不包装成原著事实。
 
-详见[取材与小批写作](references/workflow/09-materials-and-batches.md)。外部整合包只作为方法来源，不另开一条竞争主流程。
+详见[取材与小批写作](references/workflow/09-materials-and-batches.md)。资料稀薄或原创世界从地点扩张时，使用其中“地点驱动扩张”循环：冻结锚点 → 地点 → 人物 → 事件压力测试 → 推导设定 → 回修；事实、假设、候选分开登记。外部整合包只作为方法来源，不另开一条竞争主流程。
 
 **本阶段完成条件**：明确采用的版本与内容范围，拟写条目都能找到素材；未知不是空白填充授权。
 
@@ -118,7 +120,23 @@ python3 -B scripts/validate_wangchuan_entry.py --root <工程目录> --audit --r
 node bundle/rph-keyword-review/scripts/structure-audit.mjs <候选卡.json> <回放用例.json>
 ```
 
-该器测离线候选集合，不证明模型照演或宿主完全等价。当前top12最大按需条目只作体量估算，实际单轮成本必须加总本轮真实命中的条目，不能拿估算全绿保证不超量。
+该器测离线候选集合，不证明模型照演或宿主完全等价。
+
+### 4.1 深度可达性查验（逐条）
+
+回放通过只说明候选集合，不说明每条内容在需要时刻有通路。全量阶段再跑一次逐条可达性账本：
+
+```bash
+python3 bundle/rph-keyword-review/scripts/reachability_audit.py <候选卡.json> --out <工程目录>/reachability_report.md
+```
+
+拿到账本后逐条人工判「未达」：
+- 需要时刻是什么，UI / 人 / AI 哪条通路会写出这个键，真正写进消息还是只在静态 HTML。
+- 未达不等于死键：玩家自然入口、AI 上层喂词仍可能成立；三条通路都不占才记不可达。
+- 链可达查上游：文本提到某键不等于该键会被产出，上游断了下游一起断。
+- 修前修后跑同一份账本，对比恢复、丢失与新增误触。
+
+当前top12最大按需条目只作体量估算，实际单轮成本必须加总本轮真实命中的条目，不能拿估算全绿保证不超量。
 
 ## 5. G4 UI、媒体和装配
 
