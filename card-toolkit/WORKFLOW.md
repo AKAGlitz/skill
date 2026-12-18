@@ -88,14 +88,14 @@ python3 -B scripts/gate_all.py <工程>/outputs/<卡名>_v1.0.json --standard <�
 
 ### S4 最终交付验收标准（硬阻断 + 软复核 + 诚实边界）
 1. **自动化硬门禁（`gate_all.py` 必须返回 0，任一红灯禁止交付）**：
-   - [ ] 正文零元词/章号污染、零代理区/替换乱码字符。
-   - [ ] 汇总有效内容 ≥80%，单轮重负载估算 <110,000 汉字。
+   - [ ] **无意义元词清零**：正文零 `原文没有/原著未明/待核/这里不编/来源于第X章/（第X章）/据楼/本条目负责` 污染、零代理区/替换乱码字符。
+   - [ ] **反垃圾注水双线达标**：汇总有效内容 ≥80%，且**单条有效内容占比 ≥70%**（`gate_all.py` 直接硬拦单条水肉）；单轮重负载估算 <110,000 汉字。
    - [ ] UI 四路字段（`data.uiTemplates` / `data.ui_templates` / `extensions.ui_templates` / `extensions.rp_hub_ui_templates`）逐字节一致；UI 变量与模板占位符无孤儿/缺项。
    - [ ] 所有正则 `replacement == replaceString`、`markdownOnly/promptOnly` 不冲突；`first_mes` 无裸 HTML；整卡模式具备 `<html` 开场白正则且零内联事件。
    - [ ] `card_audit.cjs` 0 errors、`regex-doctor.mjs` 通过、双块 PNG（`RoleplayHubCard` + `chara`）回读一致。
-2. **人工可读性与联动复核（绝不搞机械死词率一刀切）**：
-   - [ ] 审读 `gate_all.py` 产出的 `<卡名>_可达性账本.md`：按 [09-可达性深度审核](bundle/rph-keyword-review/references/09-可达性深度审核.md) 与 [11-审核经验与防误判](bundle/rph-keyword-review/references/11-审核经验阶段总结与防误判.md)，确认核心条目至少占一条通路（UI / 人 / AI），排查上游断链与泛词扇出；必要时跑 `structure-audit.mjs` 做多轮正反例回放。
-   - [ ] 复核 `gate_all.py` 报出的软告警：逐条有效占比 <70% 的水条、同 `position` 重复 `order`、疑似多实体硬合并、`creator_notes` 是否具备 ≥2 个 `#标签`（体量 <10 万字不标 `#大世界`）。
+2. **最终人工复查（无意义元词 / 注水 / 关键词可达性 / 联动）**：
+   - [ ] **关键词可达性逐条复查**：审读 `<卡名>_可达性账本.md`（按 [09-可达性深度审核](bundle/rph-keyword-review/references/09-可达性深度审核.md) 与 [11-审核经验与防误判](bundle/rph-keyword-review/references/11-审核经验阶段总结与防误判.md)），对未达项做 UI / 人 / AI 三通路判读、排查上游断链与泛词扇出，绝不搞机械死词率一刀切；必要时跑 `structure-audit.mjs` 多轮回放。
+   - [ ] **注水与套话复查**：清查 `gate_all.py` 标出的跨条重复模板段、空洞套话密集条、假导引、同 `position` 重复 `order`、疑似多实体硬合并，以及 `creator_notes` 是否具备 ≥2 个 `#标签`（<10 万字不标 `#大世界`）。
    - [ ] 改过旧规则/协议的卡，已按 [12-联动修改自查表](bundle/rph-release-gate/references/12-联动修改自查表.md) 用旧值反搜全卡归零。
 3. **交付落位与诚实边界**：
    - [ ] 只把最新版 JSON / PNG 与简明验收说明放入 `/sdcard/工作区/交付文件夹/<项目名>/`（HTML 预览放 `预览/`），旧版入 `归档文件夹/_交付旧版本/<项目名>/`，长周期项目同步更新施工台账。

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#11151c;--fg:#dfe7f3;--sub:#8b98ab;--on:#2fbf8f;--off:#39424f;--bd:#26303d}
+*{box-sizing:border-box}
+body{margin:0;padding:10px;background:var(--bg);color:var(--fg);font:13px/1.5 "PingFang SC","Noto Sans SC",system-ui,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.hd b{font-size:13px;letter-spacing:.5px;white-space:nowrap}
+.hd span{color:var(--sub);font-size:11px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--off);color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;user-select:none;font-family:inherit}
+.chip.on{background:rgba(47,191,143,.16);border-color:var(--on);color:var(--on)}
+.add{display:flex;gap:6px;margin-top:9px}
+.add input{flex:1;min-width:0;background:#0c1016;border:1px solid var(--bd);border-radius:6px;color:var(--fg);padding:5px 8px;font:12px/1.4 inherit}
+.add input::placeholder{color:#5d6878}
+.add button{background:rgba(47,191,143,.14);border:1px solid var(--on);color:var(--on);border-radius:6px;padding:5px 10px;font:12px/1.4 inherit;cursor:pointer}
+.note{margin-top:8px;color:var(--sub);font-size:11px}
+.err{color:#ff7b72}
+.ops{margin-top:8px;display:flex;justify-content:flex-end}
+.ops button{background:transparent;border:1px solid var(--bd);color:var(--sub);border-radius:6px;padding:4px 10px;font:12px/1.4 inherit;cursor:pointer}
+.ops button:disabled{opacity:.45;cursor:default}
+</style></head>
+<body>
+<div class="hd"><b>合约开关 · 常驻世界书实验</b><span id="src">读取中…</span></div>
+<div class="chips" id="chips"></div>
+<div class="add">
+  <input id="addName" placeholder="新合约名" maxlength="20">
+  <input id="addDesc" placeholder="细则（可空）">
+  <button id="addBtn" type="button">添加</button>
+</div>
+<div class="ops"><button id="undoBtn" type="button" disabled>↶ 撤回上一步</button></div>
+<div class="note">开关改的是《合约状态板》条目的内容，不是条目启用状态。AI 也能用 〖合约变更〗+名称=细则 开启列表外的新合约。误点可用「撤回上一步」。</div>
+<script>
+(function(){
+  var STATE_MARK = '[实验::状态板]';
+  var SEEN_KEY = 'cc_marker_seen_v2';
+  var UNDO_KEY = 'cc_board_undo_v1';
+  var UNDO_MAX = 20;
+  var PRESETS = [
+    {name:'临期合约', desc:'时间压力：每过一幕，追兵更近、资源更少、伤势更重。叙事必须写出至少一处具体代价。'},
+    {name:'环境压制', desc:'环境施压：暴雨、缺氧、辐射或高温。每段场景至少写一处环境造成的具体阻碍。'},
+    {name:'兵行险着', desc:'风险收益：主角主动冒险换取突破，必须同时给出收益与不可逆代价。'}
+  ];
+  var srcEl = document.getElementById('src');
+  var chipsEl = document.getElementById('chips');
+  var nameEl = document.getElementById('addName');
+  var descEl = document.getElementById('addDesc');
+
+  function presetDesc(name){
+    var hit = PRESETS.filter(function(p){ return p.name === name; })[0];
+    return hit ? hit.desc : '（自定义合约：按名称含义执行，细则待补）';
+  }
+
+  function getVm(){
+    try{
+      if(!window.parent || window.parent === window) return null;
+      var el = window.parent.document && window.parent.document.querySelector('#app');
+      var vnode = (el && el._vnode) || (el && el.__vue_app__ && el.__vue_app__._container && el.__vue_app__._container._vnode);
+      var comp = vnode && vnode.component;
+      var vm = comp && (comp.proxy || comp.setupState);
+      if(vm && Array.isArray(vm.worldInfo)) return vm;
+    }catch(e){}
+    return null;
+  }
+
+  function commitHostWorldInfo(vm, nextWi){
+    if(!vm || !Array.isArray(nextWi)) return;
+    vm.worldInfo = nextWi;
+    try{
+      var charEntries = nextWi.filter(function(e){ return e && e.scope !== 'global'; });
+      if(vm.currentCharacter) vm.currentCharacter.worldInfo = charEntries;
+      var targetIdx = (Array.isArray(vm.characters) && typeof vm.currentCharacterIndex === 'number')
+        ? vm.currentCharacterIndex
+        : (vm.currentCharacter && vm.currentCharacter.uuid && Array.isArray(vm.characters)
+            ? vm.characters.findIndex(function(c){ return c && c.uuid === vm.currentCharacter.uuid; })
+            : -1);
+      if(targetIdx >= 0 && vm.characters[targetIdx]) vm.characters[targetIdx].worldInfo = charEntries;
+      var st = window.parent && window.parent.RPHubStorage;
+      if(st && typeof st.setStoredValue === 'function'){
+        st.setStoredValue('worldinfo', nextWi).catch(function(){});
+        if(Array.isArray(vm.characters) && vm.characters.length > 0){
+          var rawChars = typeof st.unwrapForStorage === 'function' ? st.unwrapForStorage(vm.characters) : vm.characters;
+          st.setStoredValue('characters', rawChars, {clone:false}).catch(function(){});
+        }
+      }
+    }catch(e){}
+  }
+
+  function findState(wi){
+    return (Array.isArray(wi) ? wi : []).filter(function(e){ return String((e && e.comment) || '').indexOf(STATE_MARK) >= 0; })[0] || null;
+  }
+
+  function parseBoard(content){
+    var text = String(content || '');
+    var m = text.match(/【开关】([^\n]*)/);
+    var active = m ? m[1].split('|').map(function(s){ return s.trim(); }).filter(Boolean) : [];
+    var details = {};
+    text.split('\n').forEach(function(line){
+      var d = line.match(/^\s*▸\s*([^：]+)：(.*)$/);
+      if(d) details[d[1].trim()] = d[2].trim();
+    });
+    return {active:active, details:details};
+  }
+
+  function buildContent(state){
+    var active = state.active;
+    var details = state.details;
+    var off = PRESETS.filter(function(p){ return active.indexOf(p.name) < 0; }).map(function(p){ return p.name; });
+    var lines = [
+      '【合约状态板 · 真身常驻】',
+      '【开关】' + active.join('|'),
+      '已开启：' + (active.length ? active.join('、') : '无'),
+      '未开启：' + (off.length ? off.join('、') : '无'),
+      ''
+    ];
+    active.forEach(function(name){ lines.push('▸ ' + name + '：' + (details[name] || presetDesc(name))); });
+    if(!active.length) lines.push('（当前没有开启的合约，叙事按常规推进。）');
+    return lines.join('\n');
+  }
+
+  function writeState(vm, state){
+    if(!vm || !Array.isArray(vm.worldInfo)) return false;
+    var wi = vm.worldInfo.slice();
+    var idx = -1;
+    for(var i = 0; i < wi.length; i++){
+      if(String((wi[i] && wi[i].comment) || '').indexOf(STATE_MARK) >= 0){ idx = i; break; }
+    }
+    if(idx < 0) return false;
+    pushUndo(String((wi[idx] && wi[idx].content) || ''));
+    wi[idx] = Object.assign({}, wi[idx], {content: buildContent(state)});
+    commitHostWorldInfo(vm, wi);
+    return true;
+  }
+
+  function readUndo(){
+    try{ var a = JSON.parse(localStorage.getItem(UNDO_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function writeUndo(a){
+    try{ localStorage.setItem(UNDO_KEY, JSON.stringify(a.slice(-UNDO_MAX))); }catch(e){}
+  }
+  function pushUndo(prev){
+    if(!prev) return;
+    var a = readUndo();
+    if(a.length && a[a.length - 1] === prev) return;
+    a.push(prev);
+    writeUndo(a);
+  }
+  function undo(vm){
+    var a = readUndo();
+    if(!a.length) return;
+    var prev = a.pop();
+    writeUndo(a);
+    var wi = vm.worldInfo.slice();
+    var idx = -1;
+    for(var i = 0; i < wi.length; i++){
+      if(String((wi[i] && wi[i].comment) || '').indexOf(STATE_MARK) >= 0){ idx = i; break; }
+    }
+    if(idx < 0) return;
+    wi[idx] = Object.assign({}, wi[idx], {content: prev});
+    commitHostWorldInfo(vm, wi);
+    render(vm, parseBoard(prev));
+  }
+
+  function applyMarker(state, line){
+    var re = /([+-])([^\s+\-=]+)(?:=([^+\-]*?))?(?=\s+[+-]|\s*$)/g, m;
+    var active = state.active.slice();
+    var details = Object.assign({}, state.details);
+    while((m = re.exec(line))){
+      var name = m[2];
+      var desc = (m[3] || '').trim();
+      if(m[1] === '+'){
+        if(active.indexOf(name) < 0) active.push(name);
+        if(desc) details[name] = desc;
+      }else{
+        active = active.filter(function(n){ return n !== name; });
+      }
+    }
+    return {active:active, details:details};
+  }
+
+  function readSeen(){
+    try{ var a = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function writeSeen(a){
+    try{ localStorage.setItem(SEEN_KEY, JSON.stringify(a.slice(-200))); }catch(e){}
+  }
+
+  function syncMarkers(vm){
+    var hist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
+    var seen = readSeen();
+    var entry = findState(vm.worldInfo);
+    var state = parseBoard(entry ? entry.content : '');
+    var changed = false;
+    hist.forEach(function(msg, idx){
+      if(!msg || msg.role !== 'assistant') return;
+      var id = String(msg.id || ('idx_' + idx));
+      if(seen.indexOf(id) >= 0) return;
+      var lines = String(msg.content || '').match(/〖合约变更〗[^\n]*/g) || [];
+      if(lines.length){
+        lines.forEach(function(l){ state = applyMarker(state, l); });
+        seen.push(id);
+        changed = true;
+      }
+    });
+    if(changed) writeState(vm, state);
+    writeSeen(seen);
+    return state;
+  }
+
+  function toggle(vm, name){
+    var entry = findState(vm && vm.worldInfo);
+    if(!entry) return;
+    var state = parseBoard(entry.content);
+    var i = state.active.indexOf(name);
+    if(i >= 0) state.active.splice(i, 1);
+    else state.active.push(name);
+    writeState(vm, state);
+    render(vm, state);
+  }
+
+  function addCustom(vm){
+    var name = String(nameEl.value || '').trim().slice(0, 20);
+    if(!name) return;
+    var entry = findState(vm && vm.worldInfo);
+    if(!entry) return;
+    var state = parseBoard(entry.content);
+    if(state.active.indexOf(name) < 0) state.active.push(name);
+    var desc = String(descEl.value || '').trim();
+    if(desc) state.details[name] = desc;
+    nameEl.value = '';
+    descEl.value = '';
+    writeState(vm, state);
+    render(vm, state);
+  }
+
+  function render(vm, state){
+    chipsEl.innerHTML = '';
+    var names = state.active.slice();
+    PRESETS.forEach(function(p){ if(names.indexOf(p.name) < 0) names.push(p.name); });
+    names.forEach(function(name){
+      var on = state.active.indexOf(name) >= 0;
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'chip' + (on ? ' on' : '');
+      el.textContent = name;
+      el.title = state.details[name] || presetDesc(name);
+      el.addEventListener('click', function(){ toggle(vm, name); });
+      chipsEl.appendChild(el);
+    });
+    var ub = document.getElementById('undoBtn');
+    if(ub) ub.disabled = readUndo().length === 0;
+    syncHeight();
+  }
+
+  function syncHeight(){
+    try{
+      var fe = window.frameElement;
+      var h = Math.ceil(document.body.getBoundingClientRect().height) + 16;
+      if(fe && h > 20) fe.style.height = h + 'px';
+    }catch(e){}
+  }
+
+  function tick(){
+    var vm = getVm();
+    if(!vm){ srcEl.textContent = '未连上宿主'; srcEl.className = 'err'; return; }
+    if(vm.isGenerating || vm.isReceiving){ srcEl.textContent = '生成中…'; return; }
+    var entry = findState(vm.worldInfo);
+    if(!entry){ srcEl.textContent = '找不到状态板条目'; srcEl.className = 'err'; return; }
+    var state = syncMarkers(vm);
+    render(vm, state);
+    srcEl.textContent = '已开启 ' + state.active.length + ' 项';
+    srcEl.className = '';
+  }
+
+  document.getElementById('addBtn').addEventListener('click', function(){
+    var vm = getVm();
+    if(vm) addCustom(vm);
+  });
+  document.getElementById('undoBtn').addEventListener('click', function(){
+    var vm = getVm();
+    if(vm) undo(vm);
+  });
+  nameEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' && getVm()) addCustom(getVm()); });
+
+  tick();
+  setInterval(tick, 1500);
+})();
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "dw-receipt",
+    "scriptName": "动态世界书·变更回执（仅显示）",
+    "name": "动态世界书·变更回执（仅显示）",
+    "findRegex": "/〖合约变更〗([^\\n]*)/g",
+    "regex": "〖合约变更〗([^\\n]*)",
+    "flags": "g",
+    "replacement": "<div style=\"margin:4px 0;padding:4px 8px;border-left:2px solid #2fbf8f;color:#7f8b99;font-size:12px\">条款变更：$1</div>",
+    "replaceString": "<div style=\"margin:4px 0;padding:4px 8px;border-left:2px solid #2fbf8f;color:#7f8b99;font-size:12px\">条款变更：$1</div>",
+    "placement": [
+      2
+    ],
+    "scope": "character",
+    "enabled": true,
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true
+  },
+  {
+    "id": "dw-prompt-clean",
+    "scriptName": "动态世界书·旧轮清理标记（仅AI）",
+    "name": "动态世界书·旧轮清理标记（仅AI）",
+    "findRegex": "/\\s*〖合约变更〗[^\\n]*/g",
+    "regex": "\\s*〖合约变更〗[^\\n]*",
+    "flags": "g",
+    "replacement": "",
+    "replaceString": "",
+    "placement": [
+      2
+    ],
+    "scope": "character",
+    "enabled": true,
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "minDepth": 1
+  }
+]

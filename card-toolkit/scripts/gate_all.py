@@ -24,13 +24,16 @@ from content_metrics import han_count, effective_han
 
 META_POLLUTION_RE = re.compile(
     r"(?:〔\s*据楼[^\s〕]*〕|据楼\d+|原文没有|原文未(?:明|提|交代|给出|写明|记载)|"
-    r"原著没有|原著未(?:明|提|交代|给出|写明)|条目按[「『\"']?待核|卡里按[「『\"']?待核|"
+    r"原著没有|原著未(?:明|提|交代|给出|写明)|本书未|书中未|材料不足|来源(?:于|自)[：:]?第|"
+    r"详见原文|出自第\s*\d+\s*章|条目按[「『\"']?待核|卡里按[「『\"']?待核|"
+    r"这里不编|此处不编|暂不编造|按待核处理|本条(?:目)?(?:负责|用于|旨在)|本层负责|"
     r"（\s*待核\s*）|\[\s*待核\s*\]|（\s*第\s*[0-9一二三四五六七八九十百千万]+\s*章[^）]{0,12}）)"
 )
 MERGED_ENTITY_RE = re.compile(r"(?:总览$|合集$|·[^·]+·)")
 GARBLED_RE = re.compile(r"[\ud800-\udfff\ufffd]")
 INLINE_EVENT_RE = re.compile(r"\bon(?:click|change|input|submit|load|mouseover|keydown|keyup)\s*=", re.I)
 VAR_PLACEHOLDER_RE = re.compile(r"\{\{\s*([A-Za-z0-9_\u4e00-\u9fff]+)\s*\}\}")
+EMPTY_CLICHE_RE = re.compile(r"(?:风景优美|物产丰富|人民勤劳|民风淳朴|人杰地灵|底蕴深厚|历史悠久|错综复杂|暗流涌动|危机四伏)")
 
 
 def run_step(title, cmd):
@@ -68,6 +71,9 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
     merged_hits = []
     garbled_hits = []
     low_eff_entries = []
+    dup_para_entries = []
+    cliche_entries = []
+    seen_paras = {}
     order_seen = {}
     dup_orders = []
     total_raw_han = 0
@@ -96,6 +102,17 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
             ratio = eff_h / raw_h if raw_h else 1.0
             if ratio < 0.70:
                 low_eff_entries.append(f"{title} ({eff_h}/{raw_h}={ratio*100:.0f}%)")
+        # Cross-entry duplicate paragraph check (anti template-padding / water injection)
+        for para in re.split(r"\n\s*\n", content):
+            norm = re.sub(r"\s+", "", para)
+            if len(norm) >= 40:
+                if norm in seen_paras and seen_paras[norm] != title:
+                    dup_para_entries.append(f"{title} 重复了「{seen_paras[norm]}」的段落({len(norm)}字)")
+                    break
+                seen_paras[norm] = title
+        cliches = EMPTY_CLICHE_RE.findall(content)
+        if len(cliches) >= 3:
+            cliche_entries.append(f"{title} ({','.join(dict.fromkeys(cliches))})")
         ms = META_POLLUTION_RE.findall(content)
         if ms:
             meta_hits.append((title, list(dict.fromkeys(ms))[:4]))
@@ -115,7 +132,11 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
     if dup_orders:
         warnings.append(f"同 position 下存在重复 order（可能静默合并）{len(dup_orders)} 处，示例：{dup_orders[:5]}")
     if low_eff_entries:
-        warnings.append(f"逐条有效占比 <70%（防汇总均值掩盖水条）{len(low_eff_entries)} 条，示例：{low_eff_entries[:5]}")
+        errors.append(f"垃圾注水条拦截：逐条有效占比 <70% 共 {len(low_eff_entries)} 条，示例：{low_eff_entries[:5]}")
+    if dup_para_entries:
+        warnings.append(f"跨条重复模板段（疑似批量注水）{len(dup_para_entries)} 处，示例：{dup_para_entries[:5]}")
+    if cliche_entries:
+        warnings.append(f"空洞套话密集条目（风景优美/暗流涌动等 ≥3 处）{len(cliche_entries)} 条，示例：{cliche_entries[:5]}")
     if merged_hits:
         warnings.append(f"疑似多实体硬合并 {len(merged_hits)} 条，示例：{merged_hits[:5]}")
 

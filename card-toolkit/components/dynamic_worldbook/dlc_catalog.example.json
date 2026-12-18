@@ -1,0 +1,49 @@
+{
+  "schema": "dynamic_dlc_catalog_v1",
+  "dimensions": [
+    "羁绊",
+    "心智",
+    "秩序",
+    "战局",
+    "隐秘",
+    "异质"
+  ],
+  "items": [
+    {
+      "id": "contract-deadline",
+      "name": "临期合约",
+      "rules": "时间压力升级：每过一幕，追兵逼近、补给减少或伤势加重，叙事须写出具体代价；不得替玩家做决定。",
+      "risk": 10,
+      "dimensions": [
+        0,
+        3,
+        2,
+        5,
+        0,
+        0
+      ],
+      "category": "局势",
+      "requires": [],
+      "group": "",
+      "enabled": false
+    },
+    {
+      "id": "contract-fog",
+      "name": "环境压制",
+      "rules": "极端天气或险境压迫：每段场景至少写一处环境造成的真实行动阻碍。",
+      "risk": 8,
+      "dimensions": [
+        0,
+        2,
+        0,
+        4,
+        2,
+        0
+      ],
+      "category": "环境",
+      "requires": [],
+      "group": "",
+      "enabled": false
+    }
+  ]
+}

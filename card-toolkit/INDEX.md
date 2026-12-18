@@ -81,6 +81,7 @@
 - **世界书骨架**：[layered_interleaved_preset.json](templates/layered_interleaved_preset.json)、[entry_recipes.json](templates/entry_recipes.json)、[sandbox_novel_blueprint.json](templates/sandbox_novel_blueprint.json)、[世界书骨架模板卡_v1.0.json](templates/世界书骨架模板卡_v1.0.json)
 - **标准与样例**：[card_standard.example.json](templates/card_standard.example.json)、[production_intake.example.json](templates/production_intake.example.json)、[acceptance_verdict.example.json](templates/acceptance_verdict.example.json)
 - **成品组件**：[components/music/](components/music/README.md)（BGM 协议 + 播放器正则）、[components/opening/](components/opening/README.md)（名册轮换 JS/CSS 与改造指南）
+- **动态世界书现抄组件**：[components/dynamic_worldbook/](components/dynamic_worldbook/README.md)（真机实测通过的 `panel_template.html` + 常驻状态板/协议 + 双字段同步正则 + DLC 目录示例 + jsdom 测试，改顶部常量即可套用）
 
 ### 核心脚本（统一唯一生产链）
 | 脚本 | 作用 |

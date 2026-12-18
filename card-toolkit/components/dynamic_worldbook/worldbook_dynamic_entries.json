@@ -1,0 +1,38 @@
+[
+  {
+    "comment": "[世界线::协议] 合约开关协议",
+    "content": "【合约开关协议 · 常驻】\n1. 当前激活的条款只以常驻条目《世界线状态板》为准。已开启的条款必须体现在叙事里；未开启的不得出现。\n2. 玩家或剧情要求变更条款时，只在回复末尾追加单行：\n〖合约变更〗+条款名 -条款名\n需要开启预设表外的新条款时，连细则一起写出：\n〖合约变更〗+迷雾诅咒=能见度骤降，每段须写一处视线受阻\n（+ 表示开启，- 表示关闭；= 后的细则不得包含 + 或 -。没有变化则一个字都不要输出。）\n3. 严禁每轮复述已开启条款的全文。状态板由界面面板写回，你只读不写。\n4. 状态板里的【开关】行是给面板读的机器行，忽略它。",
+    "keys": [],
+    "enabled": true,
+    "constant": true,
+    "position": "system_top",
+    "order": 310,
+    "insertion_order": 310,
+    "depth": 0,
+    "scanDepth": 2,
+    "scan_depth": 2,
+    "useRegex": false,
+    "use_regex": false,
+    "probability": 100,
+    "useProbability": true,
+    "scope": "character"
+  },
+  {
+    "comment": "[实验::状态板] 当前合约",
+    "content": "【合约状态板 · 真身常驻】\n【开关】\n已开启：无\n未开启：临期合约、环境压制、兵行险着\n\n（当前没有开启的合约，叙事按常规推进。）",
+    "keys": [],
+    "enabled": true,
+    "constant": true,
+    "position": "system_top",
+    "order": 320,
+    "insertion_order": 320,
+    "depth": 0,
+    "scanDepth": 2,
+    "scan_depth": 2,
+    "useRegex": false,
+    "use_regex": false,
+    "probability": 100,
+    "useProbability": true,
+    "scope": "character"
+  }
+]
