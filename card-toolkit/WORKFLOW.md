@@ -155,11 +155,53 @@ node scripts/flow/regex-doctor.mjs <工程目录>/outputs/<卡名>_vX.Y.json
 
 v4.2统一默认计数器；保留严格证据到成品`extensions.strict_quality`。旧`pipeline/build_card.cjs/verify_card.cjs/content_report.cjs`是另一工程格式，**不作为本流程必跑链**，除非显式迁移适配，不和新门禁争夺标准。
 
+### 5.1 开场白、UI 与正则：强制环节（不做完不算写完）
+
+**判据：下面任何一项缺失，这张卡就是半成品，不许写「已交付」。** 世界书全绿只证明世界书全绿。
+
+参照样本：`外部文件夹/04_完整角色卡_JSON与PNG` 里的原神大世界、崩坏星穹铁道改造版。它们的结构是通用的，照这个走。
+
+**A. 开场白（必须有，且必须是表单式入口）**
+
+1. 结构：封面（进入／致谢）→ 分步向导（身份／人物／起点）→ 档案预览 → 签发。只交一页静态画面不合格。
+2. 换页动画：CSS transition + 类切换（`setTimeout`／`requestAnimationFrame` 触发），**不依赖 `animationend`**；入场 200–300ms、`ease-out`。
+3. 点击动效：按钮要有 `:active` 反馈（缩放或光晕），不能点了没反应。
+4. 去原生高亮：`-webkit-tap-highlight-color: transparent`、自定义 `::selection`、`:focus-visible` 描边、`appearance: none`，不留浏览器默认蓝框。
+5. 交付方式：把整理好的档案交给宿主，逐层向上找 `window.triggerSlash`（最多 6 层），由用户按发送；找不到就退回「可全选复制的文本」，不许假装已发送。
+6. 零内联事件，全部 `addEventListener`；JS 先过 `node --check`。
+
+**B. UI 终端（必须有）**
+
+7. 至少一个 `rp_hub_ui_templates`：模板 + `initialVariableState` + `variableState` + `variableSchema`。
+8. 模板显示位、schema、初始态三处一致；变量契约里没有孤儿变量（隐藏指令要显式标「隐藏」）。
+9. 四路字段同步并比对摘要：`data.uiTemplates`／`data.ui_templates`／`extensions.ui_templates`／`extensions.rp_hub_ui_templates`。
+10. 每轮由 `<ui_template_updates>` 更新，`id` 与模板 id 逐字一致。
+
+**C. 正则层（必须）**
+
+11. 必备集合：开场白注入、正文容器、对白上色、心理独白渲染、UI 更新块隐藏、数据块兜底隐藏、全局样式注入；清理类（去章号引用、去残留标记、去占位）按需。
+12. **正文容器与对白上色是两件事，分开写**：容器负责整段的外壳、排版、字体与留白；对白负责引语上色。不要用一个「包一层容器」的正则代替上色，也不要让上色正则去承担布局。
+13. 每条 `replacement == replaceString`；`placement` 按 `1=User`／`2=AI` 选；`markdownOnly` 与 `promptOnly` 不得同真；启用用 `enabled: true`，不只写 `disabled: false`。
+14. `regex-doctor.mjs` 必须全过；改键或改正则要做真实卡内容回归，不用手写样例自证。
+
+**D. 视觉**
+
+15. 一套设计令牌（颜色、字体、圆角、边框）由一处生成，开场白、正文容器、UI 终端、预览页共用，不各写一套。
+
+**E. 验收**
+
+16. 交付自检脚本全过：结构平衡、JS 语法、零内联事件、四路一致、变量一致、双件一致、`order` 间隔、无重复键。
+17. 真机渲染、点击链路、流式两轮单独记账，没跑就写「未执行」。
+
+**修卡纪律**：卡级层只动 `card_meta.json`（正则 replacement、`ui_templates`、开场白标记），不碰世界书条目；动条目会让全部下游进入返修。两者分开做、分开验。
+
 ## 6. G5 实玩与交付
 
 按[宿主与实玩边界](references/workflow/11-host-validation.md)分开记录：静态结构、离线召回、真实宿主读写、真模型正文、站点上传。未执行明确写未执行，不能由字数占比推导高质量，也不能由JavaScript能编译推导按钮可发送。
 
 交付只同步最新版成品和简明验收到项目交付位，HTML放该项目预览目录；旧版入归档。所有阶段日志、任务包、机器报告留制作区。交付的不是空骨架。规则和代码未运行的部分如实列出，不编造绿灯。
+
+**交付前逐项过 [5.1](#51-开场白ui-与正则强制环节不做完不算写完)**：表单式开场白、UI 终端与变量契约、必做正则集合、统一令牌、JSON/PNG 双件、交付自检。缺一项就是半成品，不许写「已交付」。
 
 **双版本交付**：同一个版本号下同时给出两套。
 - **自用版**：含本机私有路径、项目名、我方补充与实验内容，放本机 skill 目录。
