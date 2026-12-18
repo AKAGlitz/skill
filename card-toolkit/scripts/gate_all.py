@@ -19,6 +19,8 @@ import sys
 TOOLKIT_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = TOOLKIT_ROOT / "scripts"
 KR_SCRIPTS = TOOLKIT_ROOT / "bundle" / "rph-keyword-review" / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+from content_metrics import han_count, effective_han
 
 META_POLLUTION_RE = re.compile(
     r"(?:〔\s*据楼[^\s〕]*〕|据楼\d+|原文没有|原文未(?:明|提|交代|给出|写明|记载)|"
@@ -27,6 +29,8 @@ META_POLLUTION_RE = re.compile(
 )
 MERGED_ENTITY_RE = re.compile(r"(?:总览$|合集$|·[^·]+·)")
 GARBLED_RE = re.compile(r"[\ud800-\udfff\ufffd]")
+INLINE_EVENT_RE = re.compile(r"\bon(?:click|change|input|submit|load|mouseover|keydown|keyup)\s*=", re.I)
+VAR_PLACEHOLDER_RE = re.compile(r"\{\{\s*([A-Za-z0-9_\u4e00-\u9fff]+)\s*\}\}")
 
 
 def run_step(title, cmd):
@@ -63,8 +67,10 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
     meta_hits = []
     merged_hits = []
     garbled_hits = []
+    low_eff_entries = []
     order_seen = {}
     dup_orders = []
+    total_raw_han = 0
     for e in entries:
         enabled = e.get("enabled", True) and not e.get("disabled", False)
         if not enabled:
@@ -79,10 +85,17 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
             else:
                 order_seen[bucket] = title
         content = str(e.get("content") or "")
+        raw_h = han_count(content)
+        total_raw_han += raw_h
         if GARBLED_RE.search(content):
             garbled_hits.append(title)
         if title.startswith(("L0", "[L0]", "【L0")):
             continue
+        if raw_h >= 300:
+            eff_h = effective_han(content)
+            ratio = eff_h / raw_h if raw_h else 1.0
+            if ratio < 0.70:
+                low_eff_entries.append(f"{title} ({eff_h}/{raw_h}={ratio*100:.0f}%)")
         ms = META_POLLUTION_RE.findall(content)
         if ms:
             meta_hits.append((title, list(dict.fromkeys(ms))[:4]))
@@ -101,6 +114,8 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
         errors.append(f"正文含代理区/替换乱码字符 {len(garbled_hits)} 条，示例：{garbled_hits[:5]}")
     if dup_orders:
         warnings.append(f"同 position 下存在重复 order（可能静默合并）{len(dup_orders)} 处，示例：{dup_orders[:5]}")
+    if low_eff_entries:
+        warnings.append(f"逐条有效占比 <70%（防汇总均值掩盖水条）{len(low_eff_entries)} 条，示例：{low_eff_entries[:5]}")
     if merged_hits:
         warnings.append(f"疑似多实体硬合并 {len(merged_hits)} 条，示例：{merged_hits[:5]}")
 
@@ -122,15 +137,43 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
     if require_ui:
         if not ui_list:
             errors.append("缺少 UI 模板（rp_hub_ui_templates / uiTemplates 为空）")
+        else:
+            for tpl in ui_list:
+                if not isinstance(tpl, dict):
+                    continue
+                tname = tpl.get("name") or tpl.get("id") or "UI模板"
+                thtml = str(tpl.get("htmlTemplate") or "")
+                init_vars = set((tpl.get("initialVariableState") or {}).keys())
+                schema_vars = set((tpl.get("variableSchema") or {}).keys())
+                used_vars = set(VAR_PLACEHOLDER_RE.findall(thtml))
+                if schema_vars and init_vars != schema_vars:
+                    diff = sorted(init_vars ^ schema_vars)
+                    errors.append(f"UI「{tname}」initialVariableState 与 variableSchema 不一致：{diff[:8]}")
+                missing_in_schema = sorted(used_vars - (schema_vars or init_vars))
+                if (schema_vars or init_vars) and missing_in_schema:
+                    errors.append(f"UI「{tname}」模板使用了未声明变量：{missing_in_schema[:8]}")
         if len(regexes) < 4:
             errors.append(f"正则数量过少（{len(regexes)} 条），未达到开场+正文+样式+隐藏基础集")
-        has_opening = any(
-            "<html" in str(r.get("replacement") or "").lower()
-            for r in regexes
+        opening_regs = [
+            r for r in regexes
             if r.get("enabled", True) and not r.get("disabled", False)
-        )
-        if not has_opening:
+            and "<html" in str(r.get("replacement") or "").lower()
+        ]
+        if not opening_regs:
             errors.append("未检测到以 <html> 包裹的开场白显示正则（iframe 安全渲染路径）")
+        else:
+            for r in opening_regs:
+                if INLINE_EVENT_RE.search(str(r.get("replacement") or "")):
+                    nm = r.get("scriptName") or r.get("name") or "开场白正则"
+                    errors.append(f"开场白正则「{nm}」存在内联事件处理器（须全部改用 addEventListener）")
+
+    # 5. Soft publish-metadata check (creator_notes #tags & 大世界 size guard)
+    cnotes = str(data.get("creator_notes") or "")
+    hash_tags = re.findall(r"#[^\s#，,。；;]{1,20}", cnotes)
+    if len(hash_tags) < 2:
+        warnings.append(f"发布提示：creator_notes 当前仅 {len(hash_tags)} 个 #标签（广场投稿至少需要 2 个 #标签）")
+    if any("大世界" in t for t in hash_tags) and total_raw_han < 100000:
+        warnings.append(f"发布提示：标注了 #大世界 但世界书原始汉字仅 {total_raw_han}（广场要求 ≥100,000）")
 
     print(f"条目数: {len(entries)} | 正则数: {len(regexes)} | UI模板数: {len(ui_list)}")
     if warnings:
