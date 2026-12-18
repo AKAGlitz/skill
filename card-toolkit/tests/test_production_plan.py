@@ -19,7 +19,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import plan_card as planner
 
-TEST_BASE = Path("${WORKSPACE}/制作文件夹/制卡工作流聚合_v4.2/测试")
+TEST_BASE = Path("/sdcard/工作区/制作文件夹/制卡工作流聚合_v4.2/测试")
 BODY = "他把铜钥匙放在桌面上。她拿起钥匙转向门口。他伸手拦住她并指向柜子。"
 SENTENCES = ["他把铜钥匙放在桌面上。", "她拿起钥匙转向门口。", "他伸手拦住她并指向柜子。"]
 

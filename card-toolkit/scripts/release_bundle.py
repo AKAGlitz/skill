@@ -4,7 +4,7 @@ import argparse,pathlib,zipfile,re,sys
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--root',default=str(pathlib.Path(__file__).resolve().parent.parent));p.add_argument('--out');p.add_argument('--check',action='store_true')
 a=p.parse_args();r=pathlib.Path(a.root).resolve()
-required=['SKILL.md','WORKFLOW.md','INDEX.md','CHANGELOG_v4.2.md','bundle/rph-keyword-review/SKILL.md','bundle/nai5-prompt-expert/SKILL.md','scripts/sta1n_jobs.py','scripts/plan_card.py','scripts/content_metrics.py','templates/entry_recipes.json','templates/production_intake.example.json','references/workflow/08-template-routing.md']
+required=['SKILL.md','WORKFLOW.md','INDEX.md','README.md','bundle/rph-keyword-review/GUIDE.md','bundle/nai5-prompt-expert/GUIDE.md','scripts/sta1n_jobs.py','scripts/plan_card.py','scripts/content_metrics.py','scripts/build_ui_kit.py','scripts/gate_all.py','templates/entry_recipes.json','templates/production_intake.example.json','templates/ui_kit/ui_config.example.json','references/workflow/08-template-routing.md']
 for name in required:
  if not (r/name).is_file():raise SystemExit('missing '+name)
 files=[]

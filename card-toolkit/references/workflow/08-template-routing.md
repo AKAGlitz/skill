@@ -10,19 +10,19 @@
 
 | ID | 对象 | 当前内容依据 |
 |---|---|---|
-| `protocol-v4` | L0协议、输出与知情边界 | [世界书](../../bundle/rp-worldbook/SKILL.md) |
-| `guide-v4` | 地点、人物、剧情、概念导引 | [世界书](../../bundle/rp-worldbook/SKILL.md) |
-| `char-mask-v4` | 人物完整档案 | [正统面具](../../bundle/char-mask/SKILL.md) |
-| `plot-act-v4` | 完整单幕 | [剧情起承转合](../../bundle/char-narrative-arc/SKILL.md) |
-| `location-region-v4` | 大区/片区 | [分层交错](../../bundle/rp-worldbook/SKILL.md) |
-| `location-detail-v4` | 单级具体地点 | [场景与NPC](../../bundle/char-scene/SKILL.md) |
-| `event-pool-v4` | 四档正在发生的事 | [场景与NPC](../../bundle/char-scene/SKILL.md) |
-| `relationship-pair-v4` | 一对真实有戏的关系 | [关系触发](../../bundle/rp-worldbook/SKILL.md) |
-| `concept-v4` | 物品、种族、机制、势力详条 | [世界书内容](../../bundle/rp-worldbook/SKILL.md) |
-| `state-patch-v4` | 阶段/身份变化补丁 | [防漂移](../../bundle/char-anti-drift/SKILL.md) |
-| `branch-v4` | 独立支线及返回接口 | [剧情](../../bundle/char-narrative-arc/SKILL.md) |
-| `specialty-v4` | 当前用户选择的专项场面 | [人物落地专项](../../bundle/char-nsfw/SKILL.md)，按题材取用 |
-| `visual-v4` | 原图/原文视觉锚点 | [生图提示词](../../bundle/nai5-prompt-expert/SKILL.md) |
+| `protocol-v4` | L0协议、输出与知情边界 | [世界书](../../bundle/rp-worldbook/GUIDE.md) |
+| `guide-v4` | 地点、人物、剧情、概念导引 | [世界书](../../bundle/rp-worldbook/GUIDE.md) |
+| `char-mask-v4` | 人物完整档案 | [正统面具](../../bundle/char-mask/GUIDE.md) |
+| `plot-act-v4` | 完整单幕 | [剧情起承转合](../../bundle/char-narrative-arc/GUIDE.md) |
+| `location-region-v4` | 大区/片区 | [分层交错](../../bundle/rp-worldbook/GUIDE.md) |
+| `location-detail-v4` | 单级具体地点 | [场景与NPC](../../bundle/char-scene/GUIDE.md) |
+| `event-pool-v4` | 四档正在发生的事 | [场景与NPC](../../bundle/char-scene/GUIDE.md) |
+| `relationship-pair-v4` | 一对真实有戏的关系 | [关系触发](../../bundle/rp-worldbook/GUIDE.md) |
+| `concept-v4` | 物品、种族、机制、势力详条 | [世界书内容](../../bundle/rp-worldbook/GUIDE.md) |
+| `state-patch-v4` | 阶段/身份变化补丁 | [防漂移](../../bundle/char-anti-drift/GUIDE.md) |
+| `branch-v4` | 独立支线及返回接口 | [剧情](../../bundle/char-narrative-arc/GUIDE.md) |
+| `specialty-v4` | 当前用户选择的专项场面 | [人物落地专项](../../bundle/char-nsfw/GUIDE.md)，按题材取用 |
+| `visual-v4` | 原图/原文视觉锚点 | [生图提示词](../../bundle/nai5-prompt-expert/GUIDE.md) |
 
 内容ID不是宿主字段、条目命名也不代表插入深度。类别、位置、扫描深度和排序在项目标准中显式登记，兼容字段保持一致。
 

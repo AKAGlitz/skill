@@ -37,7 +37,10 @@ from content_metrics import han_count, prose_paragraphs, effective_han, summariz
 
 POSITIONS = {"system_top", "global_note", "before_char", "after_char", "at_depth", "user_top", "user_bottom", "assistant_top"}
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+GARBLED_RE = re.compile(r"[\ud800-\udfff\ufffd]")
 PLACEHOLDERS = re.compile(r"\.{3}略|…{1,2}略|待(?:补充|填写|填充|完善)|以此类推|此处省略|\b(?:TODO|TBD)\b|[（(\[【<](?:请)?(?:填入|填写|列出|只点名|按阶段列)|\{\{\s*\}\}|\{\{random::\s*\}\}", re.I)
+META_POLLUTION_RE = re.compile(r"(?:〔\s*据楼[^\s〕]*〕|据楼\d+|原文没有|原文未(?:明|提|交代|给出|写明|记载)|原著没有|原著未(?:明|提|交代|给出|写明)|条目按[「『\"']?待核|卡里按[「『\"']?待核|（\s*待核\s*）|\[\s*待核\s*\]|（\s*第\s*[0-9一二三四五六七八九十百千万]+\s*章[^）]{0,12}）)")
+MERGED_ENTITY_RE = re.compile(r"(?:总览$|合集$|·[^·]+·)")
 GREEDY_LOOKAHEAD = re.compile(r"\(\?=\[\\s\\S\]\*")
 
 SCAN_NODE = r"""
@@ -315,12 +318,22 @@ def check_entry(root: Path, entry: dict, std: dict, ledger: dict, commit=False, 
 
     if not content.strip():
         errors["正文为空"] = "content 必须有正文"
+    if GARBLED_RE.search(content):
+        errors["乱码字符"] = "正文含代理区或替换乱码字符(\\ud800-\\udfff / \\ufffd)"
 
     # 2. Style guards (placeholders, emoji, ruler words, renames, banned words)
     if sg.get("ban_placeholders", True):
         m = PLACEHOLDERS.search(content)
         if m:
             errors["占位词未填"] = m.group(0)
+    if sg.get("ban_meta_pollution", True) and cat not in ("L0协议",):
+        mm = META_POLLUTION_RE.findall(content)
+        if mm:
+            errors["正文元词污染"] = list(dict.fromkeys(mm))[:6]
+    if sg.get("ban_merged_entities", True) and cat in ("人物", "L2地点", "L3地点", "L4地点", "概念", "机制"):
+        clean_title = re.sub(r"^(?:\[?L\d+[a-z]?\]?|\[\w+\]|【[^】]+】)\s*", "", name).strip()
+        if MERGED_ENTITY_RE.search(clean_title) and not clean_title.startswith(("世界", "地点", "人物", "剧情")):
+            errors["疑似多实体硬合并"] = f"标题「{name}」疑似合并多个独立实体，请拆分为单一实体条目"
     if sg.get("ban_emoji", True):
         em = EMOJI_RE.findall(content)
         if em:
@@ -653,6 +666,17 @@ def build_card(root: Path, entries: list, out_path: Path):
         }
         wb_entries.append(item)
 
+    raw_ui = meta.get("ui_templates", [])
+    raw_regex = []
+    for r in (meta.get("regex_scripts") or []):
+        rr = dict(r)
+        rep = rr.get("replacement") if "replacement" in rr else rr.get("replaceString", "")
+        rr["replacement"] = rep
+        rr["replaceString"] = rep
+        if "enabled" not in rr:
+            rr["enabled"] = not bool(rr.get("disabled", False))
+        raw_regex.append(rr)
+
     card = {
         "spec": "chara_card_v2",
         "spec_version": "2.0",
@@ -669,9 +693,12 @@ def build_card(root: Path, entries: list, out_path: Path):
             "tags": meta.get("tags", []),
             "creator": meta.get("creator", "忘川工作室"),
             "character_version": std.get("version", "1.0"),
+            "uiTemplates": json.loads(json.dumps(raw_ui)),
+            "ui_templates": json.loads(json.dumps(raw_ui)),
             "extensions": {
-                "regex_scripts": meta.get("regex_scripts", []),
-                "rp_hub_ui_templates": meta.get("ui_templates", []),
+                "regex_scripts": raw_regex,
+                "ui_templates": json.loads(json.dumps(raw_ui)),
+                "rp_hub_ui_templates": json.loads(json.dumps(raw_ui)),
             },
             "character_book": {
                 "name": meta.get("name") or std.get("card_name", "世界书"),

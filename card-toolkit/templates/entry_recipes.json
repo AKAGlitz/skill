@@ -4,7 +4,7 @@
   "recipes": {
     "protocol-v4": {
       "category": "L0协议",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "适用范围",
         "本轮执行约定",
@@ -24,7 +24,7 @@
     },
     "guide-v4": {
       "category": "L1导引",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "当前需要知道的表层信息",
         "专名与入口",
@@ -43,7 +43,7 @@
     },
     "char-mask-v4": {
       "category": "人物",
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "sections": [
         "核心三要素与核心反差",
         "【外貌与随身物】",
@@ -75,7 +75,7 @@
     },
     "plot-act-v4": {
       "category": "剧情",
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "sections": [
         "起 · 初始局势与多入口",
         "承 · 递进节拍与默认走向",
@@ -103,7 +103,7 @@
     },
     "location-region-v4": {
       "category": "L2地点",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "外在印象",
         "地区特色",
@@ -131,7 +131,7 @@
     },
     "location-detail-v4": {
       "category": "L4地点",
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "sections": [
         "物理格局与出入条件",
         "五感与时段变化",
@@ -160,7 +160,7 @@
     },
     "event-pool-v4": {
       "category": "事件池",
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "sections": [
         "日常",
         "摩擦",
@@ -182,7 +182,7 @@
     },
     "relationship-pair-v4": {
       "category": "关系",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "共同经历与眼前张力",
         "同场时各自的动作与话语",
@@ -206,7 +206,7 @@
     },
     "concept-v4": {
       "category": "概念",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "是什么与谁在用",
         "怎么运作",
@@ -230,7 +230,7 @@
     },
     "state-patch-v4": {
       "category": "L1b补丁",
-      "reference": "bundle/char-anti-drift/SKILL.md",
+      "reference": "bundle/char-anti-drift/GUIDE.md",
       "sections": [
         "适用版本、阶段与进入事实",
         "本状态改变的表现",
@@ -250,7 +250,7 @@
     },
     "branch-v4": {
       "category": "支线",
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "sections": [
         "场合与入口",
         "人物当前事务",
@@ -270,7 +270,7 @@
     },
     "specialty-v4": {
       "category": "特化",
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "sections": [
         "前提与人物动因",
         "场合、物件与起手",
@@ -291,7 +291,7 @@
     },
     "visual-v4": {
       "category": "视觉",
-      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "reference": "bundle/nai5-prompt-expert/GUIDE.md",
       "sections": [
         "视觉来源",
         "固定外貌与服装锚点",
@@ -311,7 +311,7 @@
     },
     "system-format-v4": {
       "category": "L0协议",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "输出块与顺序",
         "状态机与阶段令牌",
@@ -333,7 +333,7 @@
     },
     "worldview-v4": {
       "category": "L1导引",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "世界格局与底层规则",
         "故事脉络与当前定位",
@@ -354,7 +354,7 @@
     },
     "performance-v4": {
       "category": "L0协议",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "叙事机位与视角所有权",
         "主角言行承接",
@@ -375,7 +375,7 @@
     },
     "style-v4": {
       "category": "L0协议",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "叙述骨架与句法",
         "内心呈现",
@@ -397,7 +397,7 @@
     },
     "numeric-state-v4": {
       "category": "机制",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "变量表与范围",
         "增量、衰减与抑制",
@@ -419,7 +419,7 @@
     },
     "status-task-v4": {
       "category": "机制",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "状态条字段",
         "任务派发契约",
@@ -440,7 +440,7 @@
     },
     "route-v4": {
       "category": "路线",
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "sections": [
         "路线定位与入口",
         "维持条件",
@@ -462,7 +462,7 @@
     },
     "protocol-contract-v4": {
       "category": "协议",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "契约总纲与权利义务",
         "各方态度与例外",
@@ -484,7 +484,7 @@
     },
     "mechanism-v4": {
       "category": "机制",
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "sections": [
         "机制是什么与谁在用",
         "运作流程",
@@ -507,7 +507,7 @@
     },
     "training-v4": {
       "category": "训练",
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "sections": [
         "科目目的与前提",
         "手法分解",
@@ -530,7 +530,7 @@
     },
     "position-v4": {
       "category": "体位",
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "sections": [
         "适用人物与前提",
         "身体位置与支撑",
@@ -553,7 +553,7 @@
     },
     "group-profile-v4": {
       "category": "人物",
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "sections": [
         "群体构成与层级",
         "共同语言与规矩",
@@ -575,7 +575,7 @@
     },
     "activity-v4": {
       "category": "活动",
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "sections": [
         "时间、地点与规模",
         "参与规则",
@@ -597,7 +597,7 @@
     },
     "side-line-v4": {
       "category": "支线",
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "sections": [
         "入口与前置",
         "当前状态",
@@ -619,7 +619,7 @@
     },
     "opening-v4": {
       "category": "L1导引",
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "sections": [
         "开场画面与第一句",
         "玩家入口选项",
@@ -641,7 +641,7 @@
     },
     "visual-prompt-v4": {
       "category": "视觉",
-      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "reference": "bundle/nai5-prompt-expert/GUIDE.md",
       "sections": [
         "视觉来源",
         "固定外貌锚点",

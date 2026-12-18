@@ -26,7 +26,7 @@
 14. ☐（1.8.3）含内联 JS/JSON 的 replacement 以 `<!DOCTYPE html>` 或 `<div>` 开头 — 触发 `isStandaloneRenderedContent` 跳过文风过滤，防止逗号被误删
 15. ☐（1.8.3）无 `onload`/`onmouseover` 内联事件 — DOMPurify `FORBID_ATTR` 已禁用，改用 `onclick` 或外部 `<script>`
 16. ☐（1.8.3）未手写 `body { height: ... }` — 平台 `scriptShim` 会自动遍历 `body.children` 写 `frameElement.height`
-17. ☐ **每个正则脚本 `replacement == replaceString`**（两字段并存时引擎只读 `replacement`，app.js L3249）— 修改后必须同步双字段再重封装 PNG；对 PNG 内嵌 chara JSON 验收三查：双字段一致 / 本轮修改指纹（版本水印、新字体栈等）存在于 replacement / 旧内容指纹（旧注释、`&#x` 实体、旧字体栈）在 replacement 中为 0。症状特征：交付文件逐项验证存在但设备"毫无变化"、换浏览器换设备复现、版本水印不出现。工具：`${DSH_HOME}/工具_正则双字段对齐.py`（详见 03-card-data-model.md 双字段章节）
+17. ☐ **每个正则脚本 `replacement == replaceString`**（两字段并存时引擎只读 `replacement`，app.js L3249）— 修改后必须同步双字段再重封装 PNG；对 PNG 内嵌 chara JSON 验收三查：双字段一致 / 本轮修改指纹（版本水印、新字体栈等）存在于 replacement / 旧内容指纹（旧注释、`&#x` 实体、旧字体栈）在 replacement 中为 0。症状特征：交付文件逐项验证存在但设备"毫无变化"、换浏览器换设备复现、版本水印不出现。工具：`/root/.dsh/工具_正则双字段对齐.py`（详见 03-card-data-model.md 双字段章节）
 
 ### 模式 B（自包含应用）— 6 项
 
@@ -57,7 +57,7 @@
 | 12 | 选项无法点击 | onclick 绑定方式不对 | 使用 `window.triggerSlash` + textarea 降级 |
 | 13 | NAI 画图正则执行太早 | 未排在最后 | processRegex 自动 sort 到末尾，确认 scriptName 为"NAI画图正则" |
 | 14 | markdownOnly/promptOnly 冲突 | 两者皆 true | 互斥：强制 promptOnly=false；都未勾默认 userOnly=true |
-| 15 | **修改正则后设备上毫无变化（乱码/旧UI依旧，换浏览器换设备复现）** | **双字段分裂**：卡内同时存在 `replacement` 与 `replaceString`，引擎 `hasOwnProperty('replacement')` 恒真 → 永远读旧的 `replacement`，修改者只改了 `replaceString`（实战实锤：旧 replacement 残留数百处 HTML 实体） | 修改后强制 `replacement = replaceString` 并重封装 PNG；对 PNG 内嵌 JSON 验收三查（一致/新指纹在/旧指纹灭）；工具 `${DSH_HOME}/工具_正则双字段对齐.py` |
+| 15 | **修改正则后设备上毫无变化（乱码/旧UI依旧，换浏览器换设备复现）** | **双字段分裂**：卡内同时存在 `replacement` 与 `replaceString`，引擎 `hasOwnProperty('replacement')` 恒真 → 永远读旧的 `replacement`，修改者只改了 `replaceString`（实战实锤：旧 replacement 残留数百处 HTML 实体） | 修改后强制 `replacement = replaceString` 并重封装 PNG；对 PNG 内嵌 JSON 验收三查（一致/新指纹在/旧指纹灭）；工具 `/root/.dsh/工具_正则双字段对齐.py` |
 | 16 | **正文字体不跟随系统设置** | **字体栈多层藏匿**：只改 UI 模板 CSS 变量定义（`--font-sans`）无效——更高优先级的硬编码 `font-family`（`!important` 覆盖规则、iframe 内联 style、各正则脚本 replacement 里的 monospace/Share Tech Mono/Georgia/-apple-system 栈）才是真因 | 全层扫描：UI 模板 + 全部正则脚本的所有 `font-family` 声明，头部统一 `system-ui`/`ui-monospace`/`var()`/`inherit` 白名单；改完双字段同步 + PNG 回读字体头部验收 |
 | 17 | 选中态/高亮文字白字看不清 | 主题覆盖平台 utility 类（`.bg-primary-500` 等）时用了低对比组合（金底白字 ≈1.9:1） | 覆盖平台类必须保正文对比度 ≥4.5:1，选中态实测验收 |
 | 18 | 删功能条目组时删错/删漏 | 按内容关键词搜索删除：keys 正则里的字面词（剧情语境）会**误命中**无关条目；混名区会**漏删**；`insertion_order` 多语义区共存（同段 order 承载多类条目） | 按 comment 前缀精确匹配增删；删后验证相邻区条目数不变 |

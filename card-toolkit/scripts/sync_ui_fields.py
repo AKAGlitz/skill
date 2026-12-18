@@ -18,7 +18,8 @@ import json, sys, hashlib
 FIELDS = [
     ('data.uiTemplates', lambda d: d.get('uiTemplates')),
     ('data.ui_templates', lambda d: d.setdefault('ui_templates', [])),
-    ('ext.rp_hub_ui_templates', lambda d: d['extensions'].setdefault('rp_hub_ui_templates', [])),
+    ('ext.ui_templates', lambda d: d.setdefault('extensions', {}).setdefault('ui_templates', [])),
+    ('ext.rp_hub_ui_templates', lambda d: d.setdefault('extensions', {}).setdefault('rp_hub_ui_templates', [])),
 ]
 
 def digest(t):
@@ -43,8 +44,11 @@ def main():
     sigs = {v[0] for v in vals.values() if v}
     if len(sigs) <= 1:
         nonnull = [v for v in vals.values() if v]
+        if not nonnull:
+            print('[OK] 无 UI 模板（0/4 在场）')
+            return 0
         base = nonnull[0]
-        print(f'[OK] 字段一致（{len(nonnull)}/3 在场） {base[0]} | {base[1]}字节')
+        print(f'[OK] 字段一致（{len(nonnull)}/4 在场） {base[0]} | {base[1]}字节')
         for n, v in vals.items():
             print(f'    {n}: {v[0] if v else "(空-以他份为准)"} {v[1] if v else 0}B')
         # 空字段视为与存活份一致（如 data.ui_templates 本来就没人写）
@@ -55,22 +59,16 @@ def main():
     if not fix:
         print('    修复：python3 sync_ui_fields.py %s --fix（以 ext.rp_hub_ui_templates 为源）' % path)
         return 1
-    src = d['extensions']['rp_hub_ui_templates']
-    for name, getter in FIELDS:
-        if name == 'ext.rp_hub_ui_templates':
-            continue
-        container = getter(d)
-        container.clear(); container.extend(json.loads(json.dumps(src)))
+    src = d.get('extensions', {}).get('rp_hub_ui_templates') or d.get('uiTemplates') or d.get('ui_templates') or []
     json_out = path
-    c = json.loads(open(path, encoding='utf-8').read())
-    c['data'] = d  # note: json 层级在原实现里取的是 data——上面已直接挂在 d
     # 重读整卡写回（保持 data 外字段不动）
     c2 = json.loads(open(path, encoding='utf-8').read())
     c2['data']['uiTemplates'] = json.loads(json.dumps(src))
     c2['data']['ui_templates'] = json.loads(json.dumps(src))
+    c2['data'].setdefault('extensions', {})['ui_templates'] = json.loads(json.dumps(src))
     c2['data']['extensions']['rp_hub_ui_templates'] = json.loads(json.dumps(src))
-    open(json_out, 'w', encoding='utf-8').write(json.dumps(c2, ensure_ascii=False, indent=1))
-    print('[FIXED] 三字段已同步为 extensions 源。')
+    open(json_out, 'w', encoding='utf-8').write(json.dumps(c2, ensure_ascii=False, indent=2))
+    print('[FIXED] 四路 UI 字段已同步一致。')
     return 0
 
 if __name__ == '__main__':

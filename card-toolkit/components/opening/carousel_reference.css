@@ -1,0 +1,225 @@
+/* 名册轮换相关样式，从扣扣 v2.12 开场白原样抽出。 */
+
+
+
+button, .flip-card, .gallery-card, .card-front, .card-back {
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+.flip-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            border-radius: 24px;
+            cursor: pointer;
+            z-index: 1;
+            box-shadow:
+                0 10px 22px rgba(0,0,0,0.38),
+                0 0 10px rgba(219,174,72,0.14);
+        }
+
+.flip-card.flipped { transform: rotateY(180deg); }
+
+.gallery-scroll {
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            overflow-y: hidden;
+            gap: 18px;
+            padding: 14px 0 10px;
+            min-height: clamp(240px, 48vw, 342px);
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+.gallery-scroll::-webkit-scrollbar { display: none; }
+
+.gallery-scroll.no-snap { scroll-snap-type: none; }
+
+.gallery-spacer { flex-shrink: 0; width: 0; }
+
+.gallery-card {
+            width: clamp(140px, 32vw, 206px);
+            height: clamp(210px, 48vw, 309px);
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.38s ease,
+                        filter 0.38s ease;
+            will-change: transform, opacity, filter;
+            position: relative;
+        }
+
+.gallery-card .flip-card { width: 100%; height: 100%; cursor: pointer; }
+
+/* 火花层 */
+        .gallery-card .sparkle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 140%;
+            height: 140%;
+            transform: translate(-50%, -50%);
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 240, 200, 0.55) 0%, transparent 18%),
+                radial-gradient(circle at 78% 22%, rgba(236, 220, 170, 0.45) 0%, transparent 14%),
+                radial-gradient(circle at 28% 78%, rgba(255, 220, 160, 0.40) 0%, transparent 14%),
+                radial-gradient(circle at 82% 80%, rgba(255, 245, 215, 0.50) 0%, transparent 16%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 6;
+        }
+
+.gallery-card.selected .sparkle { animation: witchSparkle 1.6s ease-out 1; }
+
+.gallery-pointer {
+            text-align: center;
+            color: rgba(236, 220, 170, 0.88);
+            text-shadow: 0 0 10px rgba(184, 154, 75, 0.55);
+            font-size: 1.45rem;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+.gallery-pointer.top { margin-bottom: 4px; }
+
+.gallery-pointer.bottom { margin-top: 4px; }
+
+.gallery-card.slot-side {
+            transform: scale(0.88) translateY(2px);
+            opacity: 0.66;
+            filter: saturate(0.80) brightness(0.80);
+        }
+
+.gallery-card.selected {
+            transform: scale(1.06) translateY(-2px);
+            opacity: 1;
+            filter: saturate(1.05) brightness(1.05);
+            z-index: 5;
+        }
+
+.gallery-card:hover {
+            transform: scale(0.92) translateY(-4px);
+            opacity: 0.84;
+            filter: saturate(0.95) brightness(0.96);
+        }
+
+.gallery-card.selected:hover {
+            transform: scale(1.07) translateY(-4px);
+            filter: saturate(1.08) brightness(1.08);
+        }
+
+.gallery-card.selected .flip-card {
+            border-radius: 18px;
+            animation: witchAura 2.6s ease-in-out infinite;
+        }
+
+.gallery-pointer.top { animation: witchPointerBob 1.6s ease-in-out infinite; }
+
+.gallery-pointer.bottom { animation: witchPointerBobUp 1.6s ease-in-out infinite; }
+
+.gallery-card .card-front .label {
+            top: 0;
+            bottom: auto;
+            left: 50%;
+            right: auto;
+            width: 82%;
+            transform: translateX(-50%);
+            padding: 8px 8px;
+            font-size: 0.80rem;
+            letter-spacing: 0.08em;
+            background: linear-gradient(180deg, rgba(11,8,6,0.72), rgba(0,0,0,0.40));
+            border-radius: 0 0 12px 12px;
+            text-shadow: 0 1px 4px #000;
+        }
+
+.gallery-card .card-back .info-text {
+            bottom: 54px;
+            padding-bottom: 52px;
+        }
+
+.gallery-card .card-back .contract-btn {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            z-index: 8;
+            min-height: 40px;
+            margin-top: 0;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(180deg, rgba(86, 67, 38, 0.96), rgba(31, 22, 15, 1));
+            border: 1px solid #f0d99a;
+            color: #f0d99a;
+            text-shadow: 0 1px 0 #050302, 0 0 6px rgba(232,196,110,0.16);
+            box-shadow:
+                0 1px 0 rgba(255,235,170,0.22) inset,
+                0 5px 12px rgba(0,0,0,0.48);
+        }
+
+.grimoire h3,
+        .section-title,
+        .card-name,
+        .card-en,
+        .card-title,
+        .text-small,
+        .info-text,
+        .gallery-pointer {
+            text-shadow:
+                0 1px 0 rgba(0,0,0,0.95),
+                0 2px 4px rgba(0,0,0,0.65),
+                0 0 8px rgba(206,166,82,0.12);
+        }
+
+document.querySelectorAll('#galleryScroll .gallery-card').forEach(function (card) {
+        if (card === exceptCard) return;
+        var fc = card.querySelector('.flip-card');
+        if (fc && fc.classList.contains('flipped')) fc.classList.remove('flipped');
+    }
+
+var wrap = document.getElementById('galleryScroll');
+    if (!wrap) return;
+    wrap.querySelectorAll('.gallery-card').forEach(function (card) {
+        var idx = parseInt(card.getAttribute('data-index'), 10) || 0;
+        var isSelected = (idx === gallerySelectedIndex);
+        card.classList.remove('selected', 'slot-side', 'slot-far', 'slot-edge');
+        card.classList.add(isSelected ? 'selected' : 'slot-side');
+        var fc = card.querySelector('.flip-card');
+        if (fc && fc.classList.contains('flipped') && !isSelected) fc.classList.remove('flipped');
+    }
+
+var wrap = document.getElementById('galleryScroll');
+    if (!wrap) return;
+    var card = wrap.querySelector('.gallery-card[data-index="' + index + '"]');
+    if (!card) return;
+    if (!smooth) wrap.classList.add('no-snap');
+    wrap.scrollTo({ left: card.offsetLeft - (wrap.clientWidth - card.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' }
+
+var wrap = document.getElementById('galleryScroll');
+    if (!wrap) return;
+    var picker = wrap.closest('.gallery-picker') || wrap.parentElement;
+    var containerW = picker ? picker.clientWidth : wrap.clientWidth;
+    var firstCard = wrap.querySelector('.gallery-card');
+    var cardW = firstCard ? firstCard.offsetWidth : 220;
+    var spacerW = Math.max(0, (containerW - cardW) / 2);
+    var spacers = wrap.querySelectorAll('.gallery-spacer');
+    spacers.forEach(function (s) { s.style.width = spacerW + 'px'; }
+
+var fc = wrapper.querySelector('.flip-card');
+                if (!fc) return;
+                var role = wrapper.getAttribute('data-role');
+                var willFlip = !fc.classList.contains('flipped');
+                fc.classList.toggle('flipped');
+                if (willFlip && role) {
+                    AudioManager.flipAndIntro(role);
+                }

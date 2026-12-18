@@ -74,6 +74,13 @@ def main():
         + "\n",
     )
 
+    # 3.5 Copy starter ui_config.json for build_ui_kit.py
+    ui_example = toolkit_root / "templates" / "ui_kit" / "ui_config.example.json"
+    if ui_example.is_file():
+        ui_cfg = json.loads(ui_example.read_text(encoding="utf-8"))
+        ui_cfg["title"] = f"{args.card_name} · 入场档案"
+        write_text_atomic(dst / "ui_config.json", json.dumps(ui_cfg, ensure_ascii=False, indent=2) + "\n")
+
     # 4. Populate layered interleaved preset entries if requested
     count = 0
     if not args.no_sample_entries:

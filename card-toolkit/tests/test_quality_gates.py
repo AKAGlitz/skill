@@ -14,7 +14,7 @@ import content_metrics as metrics
 import validate_wangchuan_entry as validator
 import verify_effective_content as verifier
 
-TEST_BASE = Path("${WORKSPACE}/制作文件夹/制卡工作流聚合_v4.2/测试")
+TEST_BASE = Path("/sdcard/工作区/制作文件夹/制卡工作流聚合_v4.2/测试")
 BODY = "门房把铜钥匙放在桌上。他看见窗外的信使便打开了门。"
 
 

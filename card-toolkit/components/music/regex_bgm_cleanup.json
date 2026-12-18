@@ -1,0 +1,15 @@
+{
+ "name": "★BGM·状态行清理",
+ "regex": "(^|<br\\s*/?>)[ \\t]*BGM[:：][^\\n<]*",
+ "flags": "gm",
+ "replacement": "$1",
+ "placement": [
+  1,
+  2
+ ],
+ "markdownOnly": false,
+ "promptOnly": false,
+ "minDepth": null,
+ "maxDepth": null,
+ "disabled": false
+}

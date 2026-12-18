@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import pack_card_png as packer
 
-TEST_BASE = Path(os.environ.get('CARD_TOOLKIT_TEST_DIR', '${WORKSPACE}/制作文件夹/制卡工作流聚合_v4.2/测试'))
+TEST_BASE = Path(os.environ.get('CARD_TOOLKIT_TEST_DIR', '/sdcard/工作区/制作文件夹/制卡工作流聚合_v4.2/测试'))
 
 class PackFormatTests(unittest.TestCase):
     def setUp(self):

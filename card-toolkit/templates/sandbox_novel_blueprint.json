@@ -86,7 +86,7 @@
         "变量由谁写、写到哪、旧消息残留怎么处理",
         "模型流式断句或缺字段时怎么兜底"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 4,
       "position_hint": "system_top / constant"
     },
@@ -114,7 +114,7 @@
         "什么行为会立刻打破基调",
         "哪些信息角色本来就不该知道"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -143,7 +143,7 @@
         "卡内原创身份与原作身份怎么区分",
         "年龄与场域的红线是什么"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -171,7 +171,7 @@
         "什么时候停、什么时候推进",
         "玩家能不能切视角、切了会不会泄底"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -200,7 +200,7 @@
         "玩家沉默时怎么演",
         "如何避免读心与抢决定"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -229,7 +229,7 @@
         "哪些网文腔必须禁",
         "怎么写出原作的节奏而不是模仿题材"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -258,7 +258,7 @@
         "主控内心与 NPC 内心尺度差在哪",
         "如何避免把内心写成解释说明书"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "system_top / constant"
     },
@@ -287,7 +287,7 @@
         "快感与痛感怎么分开写",
         "结束后怎么落到关系与状态"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -316,7 +316,7 @@
         "替代后是否还像原作",
         "怎么在不增加自检循环的前提下自查"
       ],
-      "reference": "bundle/rp-pitfalls/SKILL.md",
+      "reference": "bundle/rp-pitfalls/GUIDE.md",
       "default_weight": 2,
       "position_hint": "system_top / constant"
     },
@@ -343,7 +343,7 @@
         "非标准格式怎么退回纯文本",
         "状态条与正文是否重复"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 1,
       "position_hint": "system_top / constant"
     },
@@ -370,7 +370,7 @@
         "失败与放弃怎么处理",
         "奖励如何进入经济系统"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "system_top / constant"
     },
@@ -399,7 +399,7 @@
         "阈值到了正文会怎样",
         "旧状态会不会被新条目覆盖"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "system_top / constant"
     },
@@ -428,7 +428,7 @@
         "开场写哪些变量与角色",
         "怎样不把后文剧透进开局"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -457,7 +457,7 @@
         "上一幕遗留什么",
         "终幕停在哪"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "before_char / constant"
     },
@@ -486,7 +486,7 @@
         "结局期还写不写日常",
         "不同结局的不可逆事实是什么"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -515,7 +515,7 @@
         "哪些只作背景不立条",
         "地点键怎么不互相扇出"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -544,7 +544,7 @@
         "谁有独立档案、谁只在群像里",
         "名字键会不会互相误拉"
       ],
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -572,7 +572,7 @@
         "何时允许玩家跳出",
         "默认线与结局如何对齐"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -600,7 +600,7 @@
         "这条线独有什么场面",
         "对应哪个结局"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char / constant"
     },
@@ -634,7 +634,7 @@
         "压力下她怎么应对、认清后走向哪",
         "她说话跟别人哪里不一样"
       ],
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "default_weight": 8,
       "position_hint": "after_char"
     },
@@ -668,7 +668,7 @@
         "她怎么称呼不同人",
         "她进不进结局"
       ],
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "default_weight": 6,
       "position_hint": "after_char"
     },
@@ -701,7 +701,7 @@
         "她怎么说话",
         "主角在她面前是哪个人"
       ],
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "default_weight": 5,
       "position_hint": "after_char"
     },
@@ -730,7 +730,7 @@
         "个体在群像里怎么区分",
         "群体与主角的关系"
       ],
-      "reference": "bundle/char-mask/SKILL.md",
+      "reference": "bundle/char-mask/GUIDE.md",
       "default_weight": 4,
       "position_hint": "after_char"
     },
@@ -758,7 +758,7 @@
         "同场时谁先动",
         "关系会怎么裂"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "after_char"
     },
@@ -786,7 +786,7 @@
         "关系会往哪变",
         "跟群像里的表现差在哪"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "after_char"
     },
@@ -818,7 +818,7 @@
         "玩家能碰什么、碰了会怎样",
         "日常与异常各有什么可演的事"
       ],
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "default_weight": 3,
       "position_hint": "before_char"
     },
@@ -846,7 +846,7 @@
         "会不会与主线冲突",
         "玩家介入改变什么"
       ],
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "default_weight": 2,
       "position_hint": "at_depth / depth 2"
     },
@@ -878,7 +878,7 @@
         "玩家不介入会怎样",
         "这幕结束后什么不可逆"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 4,
       "position_hint": "at_depth / depth 1"
     },
@@ -907,7 +907,7 @@
         "什么算违规",
         "惩罚如何分级"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "before_char"
     },
@@ -938,7 +938,7 @@
         "后台有什么不给她看",
         "滥用会怎样"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 3,
       "position_hint": "before_char"
     },
@@ -967,7 +967,7 @@
         "商城有没有假货/黑市",
         "积分会不会通胀"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char"
     },
@@ -996,7 +996,7 @@
         "哪些只是收藏、哪些真进剧情",
         "与人物档案怎么互指"
       ],
-      "reference": "bundle/rp-worldbook/SKILL.md",
+      "reference": "bundle/rp-worldbook/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char"
     },
@@ -1025,7 +1025,7 @@
         "情报从哪些渠道来",
         "收束后留下什么"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 3,
       "position_hint": "before_char"
     },
@@ -1054,7 +1054,7 @@
         "选项各代表什么立场",
         "怎么接上世界书与阶段令牌"
       ],
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "default_weight": 2,
       "position_hint": "after_char"
     },
@@ -1084,7 +1084,7 @@
         "分级看什么可观察表现",
         "结束后怎么处理"
       ],
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "default_weight": 2,
       "position_hint": "at_depth / depth 3"
     },
@@ -1113,7 +1113,7 @@
         "什么算过度、怎么停",
         "事后关系怎么变"
       ],
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "default_weight": 2,
       "position_hint": "at_depth / depth 3"
     },
@@ -1142,7 +1142,7 @@
         "写到什么细节",
         "怎么结束"
       ],
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "default_weight": 2,
       "position_hint": "at_depth / depth 3"
     },
@@ -1172,7 +1172,7 @@
         "每个人反应差在哪",
         "怎么换位、怎么收"
       ],
-      "reference": "bundle/char-nsfw/SKILL.md",
+      "reference": "bundle/char-nsfw/GUIDE.md",
       "default_weight": 2,
       "position_hint": "at_depth / depth 3"
     },
@@ -1201,7 +1201,7 @@
         "玩家有哪几种玩法",
         "活动结束后留下什么"
       ],
-      "reference": "bundle/char-scene/SKILL.md",
+      "reference": "bundle/char-scene/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char"
     },
@@ -1230,7 +1230,7 @@
         "什么不可逆",
         "后日谈写到哪"
       ],
-      "reference": "bundle/char-narrative-arc/SKILL.md",
+      "reference": "bundle/char-narrative-arc/GUIDE.md",
       "default_weight": 2,
       "position_hint": "before_char"
     },
@@ -1259,7 +1259,7 @@
         "什么镜头常用",
         "用哪个服务、什么参数"
       ],
-      "reference": "bundle/nai5-prompt-expert/SKILL.md",
+      "reference": "bundle/nai5-prompt-expert/GUIDE.md",
       "default_weight": 1,
       "position_hint": "before_char"
     }

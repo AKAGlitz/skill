@@ -423,7 +423,7 @@ Run these in a real RP-Hub document or a faithful local fixture that exposes the
 | Close variable UI | only variable owner releases |
 | Switch character with old owner connected | old controller/style/tool fully removed |
 | Switch back and recreate owner | clean new controller starts |
-| Remove last owner | controller/style${HOME}/tool all absent |
+| Remove last owner | controller/style/root/tool all absent |
 | Repeated DOM mutation | style/root mutation count remains 0 after bootstrap |
 | Open blocker | launcher hidden, slot absent, overlay unaffected if appropriate |
 | Close blocker | launcher visible and redocked |

@@ -1,0 +1,46 @@
+{
+  "task_id": "WB-014",
+  "round": 1,
+  "scope": "src/entries/014_L3_地点_灰港.md",
+  "verdict": "needs_revision",
+  "acceptanceResults": [
+    {
+      "criterion": "人物/地点条目有效汉字达到下限",
+      "status": "passed",
+      "evidence": "3,214 汉字（content_metrics.py）"
+    },
+    {
+      "criterion": "三要素齐全且互不冲突",
+      "status": "passed",
+      "evidence": "欲望/恐惧/红线各一行，红线与欲望无重叠"
+    },
+    {
+      "criterion": "所有键可在需要前进入扫描窗",
+      "status": "failed",
+      "evidence": "「碎锚」只在条目自身正文出现，上层导引未提；无自然入口"
+    }
+  ],
+  "commandsRun": [
+    {
+      "command": "python3 -B scripts/validate_wangchuan_entry.py --root <工程> src/entries/014_L3_地点_灰港.md",
+      "status": "passed",
+      "exitCode": 0,
+      "evidence": "字段/字数/占位/回放全过"
+    }
+  ],
+  "findings": [
+    {
+      "id": "WB-014-A01",
+      "severity": "blocker",
+      "problem": "「碎锚」键没有任何上层导引，AI 不会在需要时说出这个词。",
+      "requiredFix": "在 L2 地区条目的正文里补一句点名「碎锚酒馆」，或把键改成玩家会自然写出的「码头酒馆」。",
+      "file": "src/entries/014_L3_地点_灰港.md",
+      "line": 12,
+      "resolved": false
+    }
+  ],
+  "unverified": [
+    "真实宿主中该条目的召回率（未实测）"
+  ],
+  "next": "repair:WB-014-A01"
+}

@@ -1,0 +1,31 @@
+{
+  "opening_marker": "CARD_OPENING_MARK",
+  "title": "示例世界 · 入场档案",
+  "subtitle": "选择身份、同路人与起点，签发后进入故事",
+  "theme": "noir",
+  "credits": "原著/题材归原作者所有 · 本卡仅作 RP 互动演绎",
+  "identities": [
+    {"id": "id_wanderer", "name": "外来旅人", "desc": "刚踏入此地，带着不为人知的来意与一把旧钥匙。"},
+    {"id": "id_insider", "name": "局内调查员", "desc": "熟知本地明面规矩，暗中追查近期异动。"}
+  ],
+  "companions": [
+    {"id": "role_custom", "name": "自拟主角 / 独自入局", "desc": "自行填写姓名与来历，不绑定预设同行人。"},
+    {"id": "role_a", "name": "预设同行者甲", "desc": "常驻主城据点，消息灵通但各有盘算。"}
+  ],
+  "starts": [
+    {"code": "S01", "name": "第一幕 · 初临现场", "desc": "一切风波尚未完全爆发前的平静夜色。"},
+    {"code": "FREE", "name": "自由探索", "desc": "不绑主线幕段，自由走访城中各处。"}
+  ],
+  "terminal": {
+    "id": "card_status_terminal",
+    "name": "局势终端",
+    "variables": [
+      {"key": "LOC", "label": "当前地点", "type": "string", "default": "未定"},
+      {"key": "NODE", "label": "当前阶段", "type": "string", "default": "S01"},
+      {"key": "TIME", "label": "时间", "type": "string", "default": "入夜"},
+      {"key": "IDENTITY", "label": "身份", "type": "string", "default": "外来旅人"},
+      {"key": "PARTY", "label": "在场人物", "type": "string", "default": "无"},
+      {"key": "CLUE", "label": "近期线索", "type": "string", "default": "尚无"}
+    ]
+  }
+}
