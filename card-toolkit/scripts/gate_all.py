@@ -18,7 +18,7 @@ import sys
 
 TOOLKIT_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = TOOLKIT_ROOT / "scripts"
-KR_SCRIPTS = TOOLKIT_ROOT / "bundle" / "rph-keyword-review" / "scripts"
+KR_SCRIPTS = SCRIPTS_DIR / "audit"
 sys.path.insert(0, str(SCRIPTS_DIR))
 from content_metrics import han_count, effective_han
 
