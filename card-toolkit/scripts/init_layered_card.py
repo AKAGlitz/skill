@@ -81,6 +81,15 @@ def main():
         ui_cfg["title"] = f"{args.card_name} · 入场档案"
         write_text_atomic(dst / "ui_config.json", json.dumps(ui_cfg, ensure_ascii=False, indent=2) + "\n")
 
+    # 3.6 Copy S1 system-view templates (mechanism_map.md & alignment_table.md)
+    for tpl_name, out_name in (
+        ("mechanism_map.example.md", "机制图谱.md"),
+        ("alignment_table.example.md", "系统对齐表.md"),
+    ):
+        src_tpl = toolkit_root / "templates" / tpl_name
+        if src_tpl.is_file():
+            write_text_atomic(dst / out_name, src_tpl.read_text(encoding="utf-8"))
+
     # 4. Populate layered interleaved preset entries if requested
     count = 0
     if not args.no_sample_entries:

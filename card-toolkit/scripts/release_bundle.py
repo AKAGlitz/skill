@@ -4,7 +4,7 @@ import argparse,pathlib,zipfile,re,sys
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--root',default=str(pathlib.Path(__file__).resolve().parent.parent));p.add_argument('--out');p.add_argument('--check',action='store_true')
 a=p.parse_args();r=pathlib.Path(a.root).resolve()
-required=['SKILL.md','WORKFLOW.md','INDEX.md','README.md','docs/01-世界书与大世界/01-分层导引与条目颗粒度.md','docs/02-人设剧情与场景/01-正统面具与长线人设.md','docs/03-关键词与审核/01-关键词三通路与可达性审查.md','docs/05-验收与排障/01-AI验收门径与联动自查.md','scripts/sta1n_jobs.py','scripts/plan_card.py','scripts/content_metrics.py','scripts/build_ui_kit.py','scripts/gate_all.py','scripts/audit/reachability_audit.py','templates/entry_recipes.json','templates/production_intake.example.json','templates/ui_kit/ui_config.example.json','components/dynamic_worldbook/panel_template.html']
+required=['SKILL.md','WORKFLOW.md','INDEX.md','README.md','docs/01-世界书与大世界/01-分层导引与条目颗粒度.md','docs/01-世界书与大世界/06-主题驱动与系统观.md','docs/02-人设剧情与场景/01-正统面具与长线人设.md','docs/03-关键词与审核/01-关键词三通路与可达性审查.md','docs/05-验收与排障/01-AI验收门径与联动自查.md','scripts/sta1n_jobs.py','scripts/plan_card.py','scripts/content_metrics.py','scripts/build_ui_kit.py','scripts/gate_all.py','scripts/audit/reachability_audit.py','templates/entry_recipes.json','templates/production_intake.example.json','templates/mechanism_map.example.md','templates/alignment_table.example.md','templates/ui_kit/ui_config.example.json','components/dynamic_worldbook/panel_template.html']
 for name in required:
  if not (r/name).is_file():raise SystemExit('missing '+name)
 files=[]

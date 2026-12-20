@@ -1,7 +1,7 @@
-# 制卡工具箱六卷总索引 v5.1
+# 制卡工具箱六卷总索引 v5.2
 
 > 唯一主流程：[WORKFLOW.md](WORKFLOW.md) · 总入口：[SKILL.md](SKILL.md) · 人类阅读说明：[README.md](README.md)
-> 所有知识文档已彻底去碎片化，平铺收拢为 **`docs/` 下 6 个专题卷（共 22 份完整手册，目录深度 ≤2 层）**，按阶段点读即可。
+> 所有知识文档已彻底去碎片化，平铺收拢为 **`docs/` 下 6 个专题卷（共 23 份完整手册，目录深度 ≤2 层）**，按阶段点读即可。
 
 ---
 
@@ -13,7 +13,8 @@
 | [02-大世界范式_夜歌_网状_动态世界书.md](docs/01-世界书与大世界/02-大世界范式_夜歌_网状_动态世界书.md) | 晓之夜歌双层分流与状态行、时空双轴网状叙事、危机合约三件套动态世界书与 DLC、内嵌地图托管 | 做大世界 / 多线 / 可开关规则卡时读 |
 | [03-四参数与机制五问.md](docs/01-世界书与大世界/03-四参数与机制五问.md) | `position` / `depth` / `order` / `scanDepth` 源码机理、相邻合并与缓存、机制层五问 | 调插入位置或怀疑不生效时读 |
 | [04-世界书底层字段与排序工程.md](docs/01-世界书与大世界/04-世界书底层字段与排序工程.md) | 世界书完整字段字典、order 排序触发工程、正则键性能红线 | 查底层字段或写复杂触发正则时翻 |
-| [05-卡型配方与小说取材拆单.md](docs/01-世界书与大世界/05-卡型配方与小说取材拆单.md) | 三类卡型配方、整卡结构样本、小说转箱庭蓝图、素材拆单与地点扩张、内容模板路由、母样边界、接单缺项表、断点续接、外部原件基底检查 | S1 立项拆书、续接或修旧卡时读 |
+| [05-卡型配方与小说取材拆单.md](docs/01-世界书与大世界/05-卡型配方与小说取材拆单.md) | 三类卡型配方、**大世界玩家动线**、整卡结构样本、小说转箱庭蓝图、素材拆单与地点扩张、内容模板路由、母样边界、接单缺项表、断点续接、外部原件基底检查 | S1 立项拆书、续接或修旧卡时读 |
+| [06-主题驱动与系统观.md](docs/01-世界书与大世界/06-主题驱动与系统观.md) | **主题驱动与系统观总卷**：三行体验目标、换皮 vs 换轴判据、机制图谱、变量三层八类与筛选四问、机制生成四问、极值与结局双端点、系统对齐表、深化 vs 扩展判据、自下而上算字数、六层味道自检与实卡证据 | 开新卡设计玩法、补机制、判断主题变动时必读 |
 
 ## 卷二 · 人设、剧情与场景（`docs/02-人设剧情与场景/`）
 
@@ -65,6 +66,7 @@
 - **双版通用文风**：[动作镜头与低频心声 v4.0](templates/通用文风世界书_动作镜头与低频心声_v4.0.json)（正剧通用）、[镜头与心声 v1.3](templates/通用文风世界书_镜头与心声_v1.3.json)（实验对照）
 - **泛用 UI 底座**：[templates/ui_kit/ui_config.example.json](templates/ui_kit/ui_config.example.json)（+ 基础参考 HTML/CSS）
 - **骨架与蓝图**：[layered_interleaved_preset.json](templates/layered_interleaved_preset.json)、[entry_recipes.json](templates/entry_recipes.json)、[sandbox_novel_blueprint.json](templates/sandbox_novel_blueprint.json)、[世界书骨架模板卡_v1.0.json](templates/世界书骨架模板卡_v1.0.json)、[card_standard.example.json](templates/card_standard.example.json)、[production_intake.example.json](templates/production_intake.example.json)、[acceptance_verdict.example.json](templates/acceptance_verdict.example.json)、[陆薇拉完整档案范例](samples/陆薇拉_v5.md)
+- **系统观立项表**：[mechanism_map.example.md](templates/mechanism_map.example.md)（S1 机制图谱模板）、[alignment_table.example.md](templates/alignment_table.example.md)（S1/S4 系统对齐表模板）
 
 ### 现抄成品组件（`components/`）
 - [components/dynamic_worldbook/](components/dynamic_worldbook/README.md)：动态世界书开关面板（含落盘与 20 步撤回）+ 常驻状态板/协议 + 双正则 + DLC 示例 + 24 项离线测试

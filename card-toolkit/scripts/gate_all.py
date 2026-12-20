@@ -149,6 +149,11 @@ def check_card_hard_rules(card_path: Path, require_ui: bool):
             errors.append(f"正则「{nm}」缺少 replacement 字段（RP-Hub 以 replacement 为准）")
         if r.get("markdownOnly") and r.get("promptOnly"):
             errors.append(f"正则「{nm}」markdownOnly 与 promptOnly 同时为 true")
+        # Anti-swallow check: hide regex with replacement=="" using "|$" fallback swallows trailing prose on unclosed tag
+        pat_str = str(r.get("findRegex") or r.get("regex") or "")
+        rep_str = str(r.get("replacement") if "replacement" in r else r.get("replaceString", ""))
+        if rep_str == "" and re.search(r"\|\$(?:\)|/[a-z]*$)", pat_str):
+            warnings.append(f"正则「{nm}」为隐藏/清理正则且含 `|$` 兜底，若模型漏闭合标签可能吞掉后续正文")
 
     # 3. Raw HTML in first_mes check
     if "<html" in first_mes.lower() or "<style" in first_mes.lower() or "<script" in first_mes.lower():
